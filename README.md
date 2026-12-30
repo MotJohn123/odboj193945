@@ -62,6 +62,7 @@ Vercel konfigurace přepisuje `/admin` na aplikaci a zároveň ponechává `/api
 
 1. Učitel otevře `https://VAS-ADRESA.vercel.app/admin`, přihlásí se a založí místnost.
 2. Ukažte třídě šestimístný kód. Žáci na hlavní adrese zadají pouze kód a potvrdí ho klávesou Enter; žádné jméno ani přezdívku nepotřebují.
+   Každá karta prohlížeče má vlastní anonymní relaci, takže při zkoušení použijte pro každého simulovaného hráče samostatnou kartu nebo zařízení.
 3. V běžném režimu klikněte na **Automaticky rozdělit**; případné přesuny udělejte změnou buňky nebo role v seznamu. Buňka musí mít 4–5 hráčů, při čtyřech se nepoužije role 5. Pokud počet žáků nelze sestavit do čtveřic a pětic, aplikace nedovolí hru spustit.
 4. Klikněte na **Spustit hru**. Všechny buňky procházejí stejnými fázemi současně. Čas a fázi počítá server; učitel může hru pozastavit, přidat 30 sekund nebo ručně postoupit.
 5. Učitel vidí připojení, kdo v daném kole ještě nehlasoval, anonymní výsledky buněk, ukazatele a anonymní věty z 3. kola. Pro každou buňku lze zadat ústní otázku.

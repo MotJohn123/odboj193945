@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   cloudReady,
   createRoomAsAdmin,
+  hasSupabaseSession,
   privateContent,
   randomRoomCode,
   randomSecret,
@@ -222,22 +223,26 @@ export function App() {
 
       const savedStudent = sessionStorage.getItem(studentStorageKey);
       if (savedStudent) {
+        let previous: Partial<StudentCredentials>;
         try {
-          const previous = JSON.parse(savedStudent) as Partial<StudentCredentials>;
-          if (typeof previous.code === "string" && typeof previous.roomId === "string") {
-            const credentials = { code: previous.code, roomId: previous.roomId };
-            setStudent(credentials);
-            sessionStorage.setItem(studentStorageKey, JSON.stringify(credentials));
-            setMode("student");
-          } else {
-            sessionStorage.removeItem(studentStorageKey);
-          }
+          previous = JSON.parse(savedStudent) as Partial<StudentCredentials>;
         } catch {
+          sessionStorage.removeItem(studentStorageKey);
+          return;
+        }
+        if (await hasSupabaseSession() && typeof previous.code === "string" && typeof previous.roomId === "string") {
+          const credentials = { code: previous.code, roomId: previous.roomId };
+          setStudent(credentials);
+          sessionStorage.setItem(studentStorageKey, JSON.stringify(credentials));
+          setMode("student");
+        } else {
           sessionStorage.removeItem(studentStorageKey);
         }
       }
     };
-    void restoreSession();
+    void restoreSession().catch((issue) => {
+      if (active) setError(shortError(issue));
+    });
     return () => { active = false; };
   }, []);
 
@@ -249,28 +254,49 @@ export function App() {
   useEffect(() => {
     if (mode !== "student" || !student) return;
     let active = true;
+    let refreshing = false;
+    let timer = 0;
+    let retryDelay = 5000;
+    let lastPrivateKey = "";
     const refresh = async () => {
+      if (!active || refreshing) return;
+      refreshing = true;
       try {
         const state = await rpc<GameState>("get_game_state");
         if (!active) return;
         setServerTimeOffset(serverOffset(state.room.serverNow));
         setGame(state);
-        const secrets = await privateContent<PlayerPrivate | { pending: true }>(state.room.round);
-        if (active) {
-          setPrivateData("pending" in secrets ? null : secrets);
-          setError("");
+        const privateKey = `${state.room.round}:${state.room.phase}`;
+        if (privateKey !== lastPrivateKey) {
+          setPrivateData(null);
+          const secrets = await privateContent<PlayerPrivate | { pending: true }>(state.room.round);
+          if (active) {
+            setPrivateData("pending" in secrets ? null : secrets);
+            lastPrivateKey = privateKey;
+          }
         }
+        if (active) setError("");
+        retryDelay = 5000;
       } catch (issue) {
-        if (active) setError(shortError(issue));
+        if (active) {
+          setError(shortError(issue));
+          retryDelay = Math.min(retryDelay * 2, 30000);
+        }
+      } finally {
+        refreshing = false;
+        if (active) timer = window.setTimeout(() => void refresh(), retryDelay);
       }
     };
     void refresh();
-    const poll = window.setInterval(() => void refresh(), 1800);
     let unsubscribe: (() => void) | undefined;
-    if (student.roomId) unsubscribe = subscribeToRoom(student.roomId, () => void refresh());
+    if (student.roomId) unsubscribe = subscribeToRoom(student.roomId, () => {
+      if (refreshing) return;
+      window.clearTimeout(timer);
+      void refresh();
+    });
     return () => {
       active = false;
-      window.clearInterval(poll);
+      window.clearTimeout(timer);
       unsubscribe?.();
     };
   }, [mode, student, rounds.length]);

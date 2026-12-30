@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createClient, FunctionsHttpError, type SupabaseClient } from "@supabase/supabase-js";
 import type { GamePhaseDurations } from "../game";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -11,6 +11,7 @@ export const supabase: SupabaseClient | null = cloudReady
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: false,
+        storage: window.sessionStorage,
       },
     })
   : null;
@@ -24,6 +25,13 @@ export async function requireSupabase() {
     if (result.error) throw result.error;
   }
   return supabase;
+}
+
+export async function hasSupabaseSession() {
+  if (!supabase) return false;
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  return Boolean(data.session);
 }
 
 export async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> {
@@ -69,6 +77,12 @@ export async function privateContent<T>(round: number): Promise<T> {
   const { data, error } = await client.functions.invoke("private-content", {
     body: { round },
   });
+  if (error instanceof FunctionsHttpError && error.context instanceof Response) {
+    const response = error.context;
+    const body = await response.clone().json().catch(() => null) as { error?: unknown } | null;
+    if (typeof body?.error === "string") throw new Error(`${body.error} (${response.status})`);
+    throw new Error(`${error.message} (${response.status})`);
+  }
   if (error) throw new Error(error.message);
   if (data?.error) throw new Error(data.error);
   return data as T;
@@ -79,7 +93,6 @@ export function subscribeToRoom(roomId: string, changed: () => void) {
   const channel = supabase
     .channel(`room-${roomId}`)
     .on("postgres_changes", { event: "*", schema: "public", table: "game_cells" }, changed)
-    .on("postgres_changes", { event: "*", schema: "public", table: "player_public" }, changed)
     .on("postgres_changes", { event: "*", schema: "public", table: "cell_rounds" }, changed)
     .subscribe();
   return () => {

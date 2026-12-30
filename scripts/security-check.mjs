@@ -54,6 +54,8 @@ const checks = [
   ["Hlavní stránka nenabízí učitelský vstup", !/Jsem učitel\s*\/\s*učitelka/.test(app)],
   ["Žákovský vstup nevyžaduje ani nepoužívá přezdívku", !/nickname|p_nickname|Přezdívka/.test(app) && /join_room", \{\s*p_code:/.test(app)],
   ["Databáze ukládá hráče bez nicknames", /drop column nickname/i.test(playerMigration) && /create function public\.join_room\(p_code text\)/i.test(playerMigration)],
+  ["Anonymní přihlášení je oddělené pro každou kartu", /storage: window\.sessionStorage/.test(frontend)],
+  ["Realtime nevyvolává smyčku přes heartbeat hráče", !/table: "player_public"/.test(frontend) && /window\.setTimeout\(\(\) => void refresh\(\), retryDelay\)/.test(app)],
   ["Učitelem nastavené časy řídí serverové termíny fází", /phase_durations jsonb/.test(playerMigration) && /configured_phase_seconds/.test(playerMigration) && /set_configured_phase_deadline/.test(playerMigration) && /p_phase_durations/.test(adminCreateRoom)],
   ["Veřejný obsah neobsahuje tajné sekce", !["secretInstructions", "feedback", "targets", "roles", "endings"].some((key) => key in publicContent)],
   ["Produkční bundle neobsahuje soukromé texty rolí", !privateTexts.some((text) => bundleText.includes(text))],
