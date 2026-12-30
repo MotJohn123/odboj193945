@@ -1,0 +1,1 @@
+{"root":["./src/admin-auth.test.ts","./src/game.test.ts","./src/game.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/lib/backend.ts","./src/ui/app.tsx","./vite.config.ts"],"version":"5.9.3"}

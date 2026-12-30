@@ -1,0 +1,57 @@
+import { readdir, readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const root = resolve(import.meta.dirname, "..");
+const sql = await readFile(resolve(root, "supabase/migrations/202612300001_game.sql"), "utf8");
+const edge = await readFile(resolve(root, "supabase/functions/private-content/index.ts"), "utf8");
+const frontend = await readFile(resolve(root, "src/lib/backend.ts"), "utf8");
+const app = await readFile(resolve(root, "src/ui/App.tsx"), "utf8");
+const database = await readFile(resolve(root, "supabase/migrations/202612300001_game.sql"), "utf8");
+const viteConfig = await readFile(resolve(root, "vite.config.ts"), "utf8");
+const adminMigration = await readFile(resolve(root, "supabase/migrations/202612300002_admin_create.sql"), "utf8");
+const adminSession = await readFile(resolve(root, "api/admin-session.js"), "utf8");
+const adminCreateRoom = await readFile(resolve(root, "api/admin-create-room.js"), "utf8");
+const adminAuth = await readFile(resolve(root, "lib/admin-auth.js"), "utf8");
+const vercelConfig = JSON.parse(await readFile(resolve(root, "vercel.json"), "utf8"));
+const privateContent = JSON.parse(await readFile(resolve(root, "supabase/functions/_shared/content.json"), "utf8"));
+const publicContent = JSON.parse(await readFile(resolve(root, "public/game-content.json"), "utf8"));
+const privateTexts = [
+  ...privateContent.roles.flatMap((role) => [role.first.label, role.first.card, role.second.label, role.second.card, role.sourceNote, role.epilog]),
+  ...privateContent.rounds.flatMap((round) => [
+    ...Object.values(round.secretInstructions),
+    ...Object.values(round.feedback).flatMap((feedback) => Object.values(feedback)),
+  ]),
+].filter(Boolean);
+
+async function readBundleText(folder) {
+  const entries = await readdir(folder, { withFileTypes: true });
+  const files = await Promise.all(entries.map((entry) => entry.isDirectory()
+    ? readBundleText(resolve(folder, entry.name))
+    : readFile(resolve(folder, entry.name), "utf8")));
+  return files.join("\n");
+}
+
+const bundleText = await readBundleText(resolve(root, "dist"));
+
+const checks = [
+  ["Soukromá karta je čitelná jen vlastním hráčem", /on public\.player_private\s+for select using \(user_id = auth\.uid\(\)\)/i.test(sql)],
+  ["Body vycházejí pouze z vlastního tajného hlasu a cíle role", /where v\.user_id = auth\.uid\(\)/i.test(sql) && /personal_score = new_score/i.test(sql)],
+  ["Hlasovací tabulka nemá přímé čtení", /on public\.game_votes\s+for select using \(false\)/i.test(sql)],
+  ["Soukromý endpoint ověřuje přihlášeného uživatele", /auth\.getUser\(\)/.test(edge)],
+  ["Endpoint dotazuje roli přes ověřené user ID", /\.eq\("user_id", userData\.user\.id\)/.test(edge)],
+  ["Obnovení stránky načte relaci a znovu získá serverový stav", /sessionStorage\.getItem\(studentStorageKey\)/.test(app) && /rpc<GameState>\("get_game_state"\)/.test(app)],
+  ["Fáze a čas jsou uchované na serveru", /phase_ends_at/.test(database) && /clock_timestamp\(\)/.test(database) && /advance_room/.test(database)],
+  ["Frontend neimportuje serverový obsah rolí", !/content\.json|secretInstructions|targets/.test(frontend)],
+  ["Frontend nepoužívá service-role klíč", !/SERVICE_ROLE|service_role/i.test(frontend)],
+  ["Vývojový server zakazuje zdrojové a soukromé soubory", /navrh_hry\.md/.test(viteConfig) && /supabase\/functions\/_shared\/content\.json/.test(viteConfig)],
+  ["Založení místnosti je povolené pouze serverové service-role funkci", /revoke all on function public\.create_room[^;]+from public, anon, authenticated/i.test(adminMigration) && /grant execute on function public\.create_room[^;]+to service_role/i.test(adminMigration) && /auth\.role\(\)[\s\S]*service_role/.test(adminMigration)],
+  ["Učitelské heslo ověřuje server a relace používá podepsanou HttpOnly cookie", /checkAdminPassword/.test(adminSession) && /createAdminSession/.test(adminSession) && /HttpOnly/.test(adminAuth)],
+  ["API pro založení místnosti ověřuje učitelskou relaci", /isAdminSessionValid\(request\)/.test(adminCreateRoom) && /SUPABASE_SERVICE_ROLE_KEY/.test(adminCreateRoom)],
+  ["Vercel přepisuje /admin na aplikaci", vercelConfig.rewrites.some((rewrite) => rewrite.source === "/admin" && rewrite.destination === "/index.html")],
+  ["Hlavní stránka nenabízí učitelský vstup", !/Jsem učitel\s*\/\s*učitelka/.test(app)],
+  ["Veřejný obsah neobsahuje tajné sekce", !["secretInstructions", "feedback", "targets", "roles", "endings"].some((key) => key in publicContent)],
+  ["Produkční bundle neobsahuje soukromé texty rolí", !privateTexts.some((text) => bundleText.includes(text))],
+];
+
+for (const [label, passed] of checks) console.log(`${passed ? "OK" : "CHYBA"} — ${label}`);
+if (checks.some(([, passed]) => !passed)) process.exitCode = 1;

@@ -1,0 +1,2 @@
+[functions.private-content]
+verify_jwt = true
