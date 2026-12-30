@@ -17,12 +17,15 @@ Nasazení se nastaví jednou. Potom žáci používají hlavní adresu webu a u�
    npx supabase link --project-ref VAS_PROJECT_REF
    npx supabase db push --remote
    npm run content:build
-   npx supabase functions deploy private-content --project-ref VAS_PROJECT_REF
+   npx supabase functions deploy private-content
    ```
+
+   Příkaz pro nasazení funkce použije projekt propojený příkazem `supabase link`.
 
 3. V Supabase otevřete **Project Settings → API** a připravte si Project URL, `anon`/publishable klíč a serverový `service_role`/secret klíč. `SUPABASE_URL` musí být základní Project URL bez `/rest/v1`. Pro `SUPABASE_SERVICE_ROLE_KEY` nepoužívejte veřejný `anon`/publishable klíč. `service_role`/secret nikdy nevkládejte do klientské proměnné s předponou `VITE_`.
 
    Migrace vytvářejí herní tabulky, bezpečnostní politiky, odebírají ukládání přezdívek a přidávají nastavitelné časy fází řízené databázovým serverem.
+   Nová migrace také přidává omezené načtení soukromých údajů hráče přes jeho vlastní anonymní relaci; Edge Function pro karty rolí nepotřebuje service-role klíč.
 
 Úplný [obsah.json](./supabase/functions/_shared/content.json) včetně rolí, tajných pokynů a individuální zpětné vazby zůstává na serveru. Veřejný herní soubor obsahuje jen společné situace, volby a komentáře.
 
@@ -41,7 +44,7 @@ Nasazení se nastaví jednou. Potom žáci používají hlavní adresu webu a u�
    | `VITE_SUPABASE_URL` | Supabase Project URL | Veřejná konfigurace klienta |
    | `VITE_SUPABASE_ANON_KEY` | Supabase `anon`/publishable klíč | Veřejný klientský klíč, chráněný pravidly RLS |
    | `SUPABASE_URL` | Stejná Supabase Project URL | Serverová funkce pro založení místnosti |
-   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase serverový `service_role` JWT nebo nový `sb_secret_...` klíč | Tajný klíč pouze pro Vercel serverovou funkci |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase serverový `service_role` JWT nebo nový `sb_secret_...` klíč | Tajný klíč pouze pro Vercel funkci zakládající místnosti |
    | `ADMIN_PASSWORD` | Heslo učitele | Ověřuje je server; není součástí webového balíčku |
    | `ADMIN_SESSION_SECRET` | Náhodný řetězec alespoň 32 znaků | Podepisuje osmihodinovou HttpOnly relaci |
 

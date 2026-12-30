@@ -15,8 +15,7 @@ Deno.serve(async (request) => {
   if (!authorization?.startsWith("Bearer ")) return json({ error: "Chybí hráčská relace." }, 401);
   const url = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !anonKey || !serviceKey) return json({ error: "Server není správně nakonfigurovaný." }, 500);
+  if (!url || !anonKey) return json({ error: "Server není správně nakonfigurovaný." }, 500);
 
   const userClient = createClient(url, anonKey, {
     global: { headers: { Authorization: authorization } },
@@ -25,44 +24,26 @@ Deno.serve(async (request) => {
   const { data: userData, error: userError } = await userClient.auth.getUser();
   if (userError || !userData.user) return json({ error: "Hráčská relace není platná." }, 401);
 
-  const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
-  const { data: player, error: playerError } = await admin
-    .from("player_public")
-    .select("room_id")
-    .eq("user_id", userData.user.id)
-    .single();
-  if (playerError || !player) return json({ error: "Hráč není přiřazen k místnosti." }, 403);
-
-  const [{ data: privatePlayer, error: privateError }, { data: room, error: roomError }] = await Promise.all([
-    admin.from("player_private").select("role_id,personal_score").eq("user_id", userData.user.id).single(),
-    admin.from("game_rooms").select("round_number,phase").eq("id", player.room_id).single(),
-  ]);
-  if (privateError || roomError || !privatePlayer || room?.round_number === undefined) {
-    return json({ error: "Soukromá karta zatím není dostupná." }, 409);
+  const { data: playerState, error: stateError } = await userClient.rpc("get_private_content_state");
+  if (stateError) {
+    return json({ error: stateError.message }, stateError.code === "P0001" ? 403 : 500);
   }
-  if (privatePlayer.role_id === null) return json({ pending: true });
+  if (!playerState) return json({ error: "Soukromý stav hráče není dostupný." }, 500);
+  if (playerState.role_id === null) return json({ pending: true });
 
-  const role = content.roles.find((entry) => entry.id === privatePlayer.role_id);
-  const activeRound = Math.max(1, room.round_number);
+  const role = content.roles.find((entry) => entry.id === playerState.role_id);
+  const activeRound = Math.max(1, playerState.round_number);
   const round = content.rounds.find((entry) => entry.number === activeRound);
   if (!role || !round) return json({ error: "Soukromý herní obsah není úplný." }, 500);
 
-  const { data: vote, error: voteError } = await admin
-    .from("game_votes")
-    .select("choice")
-    .eq("user_id", userData.user.id)
-    .eq("round_number", activeRound)
-    .maybeSingle();
-  if (voteError) return json({ error: "Nepodařilo se načíst tvoje hlasování." }, 500);
-
-  const generation = room.round_number >= 4 && role.second.label ? role.second : role.first;
-  const ownSecret = room.round_number > 0 ? round.secretInstructions[String(role.id)] : "";
-  const personalFeedback = room.phase === "result" && vote
-    ? round.feedback[String(role.id)]?.[vote.choice] ?? round.feedback[String(role.id)]?.other ?? ""
+  const generation = playerState.round_number >= 4 && role.second.label ? role.second : role.first;
+  const ownSecret = playerState.round_number > 0 ? round.secretInstructions[String(role.id)] : "";
+  const personalFeedback = playerState.phase === "result" && playerState.vote_choice
+    ? round.feedback[String(role.id)]?.[playerState.vote_choice] ?? round.feedback[String(role.id)]?.other ?? ""
     : "";
   const targetEnding = content.endings.find((ending) => {
     const [min, max] = ending.score.match(/\d+/g)!.map(Number);
-    return privatePlayer.personal_score >= min && privatePlayer.personal_score <= max;
+    return playerState.personal_score >= min && playerState.personal_score <= max;
   });
 
   return json({
@@ -76,11 +57,11 @@ Deno.serve(async (request) => {
       sourceNote: role.sourceNote,
     },
     secretInstruction: ownSecret,
-    personalScore: room.phase === "epilogue" || room.phase === "closing" || room.phase === "done"
-      ? privatePlayer.personal_score
+    personalScore: ["epilogue", "closing", "done"].includes(playerState.phase)
+      ? playerState.personal_score
       : null,
     personalFeedback,
-    generationTransition: room.round_number === 3 && room.phase === "result"
+    generationTransition: playerState.round_number === 3 && playerState.phase === "result"
       ? {
           fate: role.first.fateAfterRound3,
           nextLabel: role.second.label || role.first.label,
@@ -88,7 +69,7 @@ Deno.serve(async (request) => {
           sharedText: content.generalRules.transitionText,
         }
       : null,
-    epilogue: ["epilogue", "closing", "done"].includes(room.phase)
+    epilogue: ["epilogue", "closing", "done"].includes(playerState.phase)
       ? {
           text: role.epilog,
           general: role.id === 2 || role.id === 5,
