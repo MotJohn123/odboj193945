@@ -29,7 +29,12 @@ export async function requireSupabase() {
 export async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> {
   const client = await requireSupabase();
   const { data, error } = await client.rpc(name, args);
-  if (error) throw new Error(error.message);
+  if (error) {
+    const message = [error.code, error.message, error.details, error.hint]
+      .filter((part): part is string => Boolean(part))
+      .join(" — ");
+    throw new Error(message);
+  }
   return data as T;
 }
 

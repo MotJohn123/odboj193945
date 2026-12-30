@@ -748,18 +748,20 @@ function TeacherDashboard({
               <div className="button-row">
                 <button className="button secondary" disabled={busy || state.players.length > 0} onClick={() => onSeedTest(4)}>Simulovat 4 hráče</button>
                 <button className="button secondary" disabled={busy || state.players.length > 0} onClick={() => onSeedTest(5)}>Simulovat 5 hráčů</button>
+                <button className="button primary" disabled={busy || state.players.length === 0} onClick={onStart}>Spustit hru</button>
               </div>
             </div>
-          ) : state.players.length === 0 ? <p className="empty-state">Žáci se připojí pouze kódem {room.code}; seznam zůstává anonymní.</p> : (
+          ) : (
             <>
+              {state.players.length === 0 && <p className="empty-state">Žáci se připojí pouze kódem {room.code}; seznam zůstává anonymní.</p>}
               <div className="button-row">
                 <button className="button secondary" disabled={!autoPossible} onClick={onAutoAssign}>Automaticky rozdělit</button>
                 <button className="button secondary" disabled={!draft.length} onClick={onSaveAssignments}>Uložit rozdělení</button>
                 <button className="button primary" disabled={busy || !state.players.length || Boolean(cellErrors)} onClick={onStart}>Spustit hru</button>
               </div>
-              {!autoPossible && <p className="notice notice-warn">Aktuální počet žáků nejde rozdělit do skupin po 4–5. Hru lze spustit po změně počtu hráčů.</p>}
-              {cellErrors && <p className="hint">{cellErrors}</p>}
-              <div className="roster-table">
+              {state.players.length > 0 && !autoPossible && <p className="notice notice-warn">Aktuální počet žáků nejde rozdělit do skupin po 4–5. Hru lze spustit po změně počtu hráčů.</p>}
+              {state.players.length > 0 && cellErrors && <p className="hint">{cellErrors}</p>}
+              {state.players.length > 0 && <div className="roster-table">
                 <div className="roster-head"><span>Hráč</span><span>Buňka</span><span>Role</span><span>Stav</span></div>
                 {state.players.map((player, index) => {
                   const assignment = draft.find((item) => item.user_id === player.id)
@@ -778,8 +780,8 @@ function TeacherDashboard({
                     </div>
                   );
                 })}
-              </div>
-              <p className="hint">Přesun provedete změnou buňky. Buňka se 4 hráči nesmí mít roli 5.</p>
+              </div>}
+              {state.players.length > 0 && <p className="hint">Přesun provedete změnou buňky. Buňka se 4 hráči nesmí mít roli 5.</p>}
             </>
           )}
         </section>
