@@ -47,6 +47,7 @@ const checks = [
   ["Založení místnosti je povolené pouze serverové service-role funkci", /revoke all on function public\.create_room[^;]+from public, anon, authenticated/i.test(adminMigration) && /grant execute on function public\.create_room[^;]+to service_role/i.test(adminMigration) && /auth\.role\(\)[\s\S]*service_role/.test(adminMigration)],
   ["Učitelské heslo ověřuje server a relace používá podepsanou HttpOnly cookie", /checkAdminPassword/.test(adminSession) && /createAdminSession/.test(adminSession) && /HttpOnly/.test(adminAuth)],
   ["API pro založení místnosti ověřuje učitelskou relaci", /isAdminSessionValid\(request\)/.test(adminCreateRoom) && /SUPABASE_SERVICE_ROLE_KEY/.test(adminCreateRoom)],
+  ["Supabase secret key se neposílá jako Bearer JWT", /serviceRoleKey\.startsWith\("sb_secret_"\)/.test(adminCreateRoom) && /headers\.Authorization = `Bearer \$\{serviceRoleKey\}`/.test(adminCreateRoom)],
   ["Vercel přepisuje /admin na aplikaci", vercelConfig.rewrites.some((rewrite) => rewrite.source === "/admin" && rewrite.destination === "/index.html")],
   ["Hlavní stránka nenabízí učitelský vstup", !/Jsem učitel\s*\/\s*učitelka/.test(app)],
   ["Veřejný obsah neobsahuje tajné sekce", !["secretInstructions", "feedback", "targets", "roles", "endings"].some((key) => key in publicContent)],

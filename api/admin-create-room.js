@@ -22,26 +22,50 @@ export default async function handler(request, response) {
     return sendJson(response, 503, { error: "Serverové připojení k Supabase není nakonfigurováno." });
   }
 
+  const headers = {
+    apikey: serviceRoleKey,
+    "Content-Type": "application/json",
+  };
+  if (!serviceRoleKey.startsWith("sb_secret_")) {
+    headers.Authorization = `Bearer ${serviceRoleKey}`;
+  }
+
+  let result;
   try {
-    const result = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/create_room`, {
+    result = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/create_room`, {
       method: "POST",
-      headers: {
-        apikey: serviceRoleKey,
-        Authorization: `Bearer ${serviceRoleKey}`,
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({
         p_code: code,
         p_host_secret: secret,
         p_test_mode: testMode,
       }),
     });
-    const text = await result.text();
-    if (!result.ok) {
-      return sendJson(response, 502, { error: `Supabase odmítl založení místnosti (${result.status}).` });
-    }
-    return sendJson(response, 200, JSON.parse(text));
   } catch {
     return sendJson(response, 502, { error: "Nepodařilo se spojit se Supabase." });
+  }
+
+  const text = await result.text();
+  if (!result.ok) {
+    const contentType = result.headers.get("content-type") ?? "";
+    let detail = text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    if (contentType.includes("application/json")) {
+      try {
+        const error = JSON.parse(text);
+        detail = [error.message, error.details, error.hint]
+          .filter((value) => typeof value === "string" && value.trim())
+          .join(" — ") || detail;
+      } catch {
+        detail = text.trim();
+      }
+    }
+    const suffix = detail ? `: ${detail.slice(0, 400)}` : "";
+    return sendJson(response, 502, { error: `Supabase odmítl založení místnosti (${result.status})${suffix}` });
+  }
+
+  try {
+    return sendJson(response, 200, JSON.parse(text));
+  } catch {
+    return sendJson(response, 502, { error: "Supabase vrátil odpověď, kterou nelze zpracovat." });
   }
 }
