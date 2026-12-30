@@ -1,0 +1,89 @@
+# Odboj v buňce
+
+Mobilní webová výuková hra o domácím odboji v letech 1939–1945. Žáci se připojují kódem místnosti a přezdívkou; účty, e-maily ani příjmení nejsou potřeba.
+
+## Nasazení na Vercel a Supabase
+
+Nasazení se nastaví jednou. Potom žáci používají hlavní adresu webu a učitel otevře adresu `/admin`.
+
+### 1. Připravte Supabase
+
+1. Vytvořte projekt v Supabase a v **Authentication → Sign In / Providers** povolte **Anonymous sign-ins**.
+2. Na počítači, kde máte tento projekt, otevřete PowerShell v jeho složce a spusťte:
+
+   ```powershell
+   npm install
+   npx supabase login
+   npx supabase link --project-ref VAS_PROJECT_REF
+   npx supabase db push --remote
+   npm run content:build
+   npx supabase functions deploy private-content --project-ref VAS_PROJECT_REF
+   ```
+
+3. V Supabase otevřete **Project Settings → API** a připravte si Project URL, `anon`/publishable klíč a `service_role`/secret klíč. `service_role` nikdy nevkládejte do klientské proměnné s předponou `VITE_`.
+
+Úplný [obsah.json](./supabase/functions/_shared/content.json) včetně rolí, tajných pokynů a individuální zpětné vazby zůstává na serveru. Veřejný herní soubor obsahuje jen společné situace, volby a komentáře.
+
+### 2. Nasaďte web na Vercel
+
+1. Nahrajte projekt do soukromého GitHub repozitáře, nebo jej připojte jiným podporovaným způsobem.
+2. Na [vercel.com](https://vercel.com) zvolte **Add New → Project** a importujte repozitář.
+3. V nastavení projektu ponechte root složku `./`. Použijte:
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+   - Framework Preset: **Vite** (nebo **Other**, pokud se Vite nerozpozná)
+4. V **Settings → Environment Variables** přidejte pro **Production**, **Preview** a podle potřeby **Development**:
+
+   | Proměnná | Hodnota | Použití |
+   | --- | --- | --- |
+   | `VITE_SUPABASE_URL` | Supabase Project URL | Veřejná konfigurace klienta |
+   | `VITE_SUPABASE_ANON_KEY` | Supabase `anon`/publishable klíč | Veřejný klientský klíč, chráněný pravidly RLS |
+   | `SUPABASE_URL` | Stejná Supabase Project URL | Serverová funkce pro založení místnosti |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase `service_role`/secret klíč | Tajný klíč pouze pro Vercel serverovou funkci |
+   | `ADMIN_PASSWORD` | Heslo učitele | Ověřuje je server; není součástí webového balíčku |
+   | `ADMIN_SESSION_SECRET` | Náhodný řetězec alespoň 32 znaků | Podepisuje osmihodinovou HttpOnly relaci |
+
+   Tajný řetězec lze v PowerShellu vygenerovat například:
+
+   ```powershell
+   node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
+   ```
+
+   Heslo ani `service_role` klíč neukládejte do repozitáře, `.env` s předponou `VITE_` ani do klientského kódu. Soubor [.env.example](./.env.example) obsahuje jen zástupné hodnoty.
+
+5. Zvolte **Deploy**. Po každé změně proměnných prostředí spusťte nový deployment, protože `VITE_` proměnné se načítají při sestavení.
+6. Otevřete nasazenou adresu. Hlavní stránka `/` nabízí pouze vstup pro žáky; učitelský panel je na `/admin`. Učitelská relace se po přihlášení drží v zabezpečené HttpOnly cookie po dobu 8 hodin.
+
+Vercel konfigurace přepisuje `/admin` na aplikaci a zároveň ponechává `/api/*` pro serverové funkce. Pro místní práci na serverových API použijte `npx vercel dev`; samotné `npm run dev` spouští pouze Vite a Vercel API endpointy neposkytuje.
+
+### 3. Před hodinou
+
+1. Učitel otevře `https://VAS-ADRESA.vercel.app/admin`, přihlásí se a založí místnost.
+2. Ukažte třídě šestimístný kód. Žáci na hlavní adrese zadají kód a přezdívku bez příjmení.
+3. V běžném režimu klikněte na **Automaticky rozdělit**; případné přesuny udělejte změnou buňky nebo role v seznamu. Buňka musí mít 4–5 hráčů, při čtyřech se nepoužije role 5. Pokud počet žáků nelze sestavit do čtveřic a pětic, aplikace nedovolí hru spustit.
+4. Klikněte na **Spustit hru**. Všechny buňky procházejí stejnými fázemi současně. Čas a fázi počítá server; učitel může hru pozastavit, přidat 30 sekund nebo ručně postoupit.
+5. Učitel vidí připojení, kdo v daném kole ještě nehlasoval, anonymní výsledky buněk, ukazatele a anonymní věty z 3. kola. Pro každou buňku lze zadat ústní otázku.
+6. Po uplynutí jedné hodiny se zpřístupní tlačítko pro smazání celé místnosti včetně hlasů, přezdívek a souhrnů.
+
+Zkušební režim zkrátí fáze na několik sekund a po volbě čtyř či pěti simulovaných hráčů předvyplní jejich anonymní hlasy. Se čtyřmi hráči je první výsledek remíza; v dalších kolech simulovaný hráč nehlasuje. Testovací místnost nepoužívejte pro výuku.
+
+## Zabezpečení a soukromí
+
+- Učitelské heslo ověřuje serverová funkce; heslo se neposílá do JavaScriptového balíčku. Relace je uložena v HttpOnly cookie s příznaky `SameSite=Strict` a `Secure` v produkci.
+- Zakládání místnosti používá výhradně serverovou funkci a Vercel proměnnou `SUPABASE_SERVICE_ROLE_KEY`. Přímé volání databázové funkce běžným žákovským klíčem je zakázané.
+- Ostatní učitelské akce vyžadují náhodný tajný klíč místnosti. Soukromé role, hlasy a osobní zpětná vazba nejsou součástí veřejného herního souboru.
+- Heslo uvedené pro učitelský vstup je sdílené heslo, nikoli osobní účet; změňte ho ve Vercel proměnné `ADMIN_PASSWORD`, pokud se rozšíří mimo učitele. Vercel proměnné nastavte jako tajné a přístup do projektu omezte na důvěryhodné správce.
+
+## Obsah a zdrojové nejasnosti
+
+`navrh_hry.md` je zdrojový text. Po jeho úpravě spusťte `npm run content:build`; přegenerují se oba JSON soubory. Návrh neuvádí individuální životopis druhogenerační civilní spojky ani prvogeneračního železničáře-archetypu. Jejich závěrečné texty se proto zobrazují přesně jako obecné epilogy ze zdroje, s označením, že nejde o individuální životopis. Aplikace nepřidává dobové obrázky ani artefakty; každé kolo má prázdné označené místo, které může učitel doplnit.
+
+## Kontrola
+
+```powershell
+npm test
+npm run build
+npm run test:security
+```
+
+Testy ověřují buňky se 4 a 5 hráči, remízu, nezapočtený chybějící hlas, vlastní tajný hlas pro osobní bod, štítky a limit 80 znaků, ukazatele 0–10 a ochranné hranice soukromého obsahu. `test:security` kontroluje kódová pravidla a migrační politiky; úplné ověření izolace v běžícím projektu vyžaduje nasazený Supabase projekt a dva samostatné anonymní testovací účty.
