@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { GamePhaseDurations } from "../game";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -32,12 +33,17 @@ export async function rpc<T>(name: string, args?: Record<string, unknown>): Prom
   return data as T;
 }
 
-export async function createRoomAsAdmin<T>(code: string, secret: string, testMode: boolean): Promise<T> {
+export async function createRoomAsAdmin<T>(
+  code: string,
+  secret: string,
+  testMode: boolean,
+  phaseDurations: GamePhaseDurations,
+): Promise<T> {
   const response = await fetch("/api/admin-create-room", {
     method: "POST",
     credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code, secret, testMode }),
+    body: JSON.stringify({ code, secret, testMode, phaseDurations }),
   });
   return readApiResponse<T>(response);
 }
@@ -104,9 +110,10 @@ export interface GameState {
     phaseEndsAt: string | null;
     serverNow: string;
     testMode: boolean;
+    phaseDurations: GamePhaseDurations;
     oralQuestion: string | null;
   };
-  me: { id: string; nickname: string; cellId: string | null; roleId: number | null };
+  me: { id: string; cellId: string | null; roleId: number | null };
   cell: {
     id: string;
     label: string;
@@ -120,7 +127,7 @@ export interface GameState {
       notice: string;
     } | null;
   } | null;
-  members: Array<{ nickname: string; connected: boolean }>;
+  members: Array<{ seat: number; connected: boolean }>;
   rounds: Array<{
     round_number: number;
     agreed_choice: string | null;
@@ -146,7 +153,6 @@ export interface HostState {
   };
   players: Array<{
     id: string;
-    nickname: string;
     cellId: string | null;
     role: number | null;
     connected: boolean;

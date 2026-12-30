@@ -4,6 +4,29 @@ export type ChoiceId = "A" | "B" | "C";
 export type MetricName = "Utajení" | "Spojení" | "Morálka" | "Bezpečí";
 export type Metrics = Record<MetricName, number>;
 
+export interface RoundPhaseDurations {
+  reading: number;
+  discussion: number;
+  voting: number;
+  result: number;
+}
+
+export interface GamePhaseDurations {
+  intro: number;
+  round1: RoundPhaseDurations;
+  round: RoundPhaseDurations;
+  epilogue: number;
+  closing: number;
+}
+
+export const defaultPhaseDurations: GamePhaseDurations = {
+  intro: 180,
+  round1: { reading: 60, discussion: 120, voting: 60, result: 60 },
+  round: { reading: 60, discussion: 150, voting: 60, result: 90 },
+  epilogue: 180,
+  closing: 240,
+};
+
 export interface Vote {
   playerId: string;
   choice: ChoiceId;
@@ -132,10 +155,17 @@ export function targetForRole(roleId: number, roundNumber: number, targets: Arra
   return target;
 }
 
-export function getPhaseDurations(roundNumber: number, testMode: boolean) {
-  const scale = testMode ? 0.03 : 1;
-  if (roundNumber === 1) {
-    return { reading: 60 * scale, discussion: 120 * scale, voting: 60 * scale, result: 60 * scale };
-  }
-  return { reading: 60 * scale, discussion: 150 * scale, voting: 60 * scale, result: 90 * scale };
+export function getPhaseDurations(
+  roundNumber: number,
+  testMode: boolean,
+  configured: GamePhaseDurations = defaultPhaseDurations,
+): RoundPhaseDurations {
+  const phases = roundNumber === 1 ? configured.round1 : configured.round;
+  if (!testMode) return { ...phases };
+  return {
+    reading: Math.max(2, Math.round(phases.reading * 0.03)),
+    discussion: Math.max(2, Math.round(phases.discussion * 0.03)),
+    voting: Math.max(2, Math.round(phases.voting * 0.03)),
+    result: Math.max(2, Math.round(phases.result * 0.03)),
+  };
 }

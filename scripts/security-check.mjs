@@ -9,6 +9,7 @@ const app = await readFile(resolve(root, "src/ui/App.tsx"), "utf8");
 const database = await readFile(resolve(root, "supabase/migrations/202612300001_game.sql"), "utf8");
 const viteConfig = await readFile(resolve(root, "vite.config.ts"), "utf8");
 const adminMigration = await readFile(resolve(root, "supabase/migrations/202612300002_admin_create.sql"), "utf8");
+const playerMigration = await readFile(resolve(root, "supabase/migrations/202612300003_anonymous_players_and_timers.sql"), "utf8");
 const adminSession = await readFile(resolve(root, "api/admin-session.js"), "utf8");
 const adminCreateRoom = await readFile(resolve(root, "api/admin-create-room.js"), "utf8");
 const adminAuth = await readFile(resolve(root, "lib/admin-auth.js"), "utf8");
@@ -39,6 +40,7 @@ const checks = [
   ["Hlasovací tabulka nemá přímé čtení", /on public\.game_votes\s+for select using \(false\)/i.test(sql)],
   ["Soukromý endpoint ověřuje přihlášeného uživatele", /auth\.getUser\(\)/.test(edge)],
   ["Endpoint dotazuje roli přes ověřené user ID", /\.eq\("user_id", userData\.user\.id\)/.test(edge)],
+  ["Private-content CORS povoluje Supabase SDK hlavičku x-client-info", /Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type"/.test(edge)],
   ["Obnovení stránky načte relaci a znovu získá serverový stav", /sessionStorage\.getItem\(studentStorageKey\)/.test(app) && /rpc<GameState>\("get_game_state"\)/.test(app)],
   ["Fáze a čas jsou uchované na serveru", /phase_ends_at/.test(database) && /clock_timestamp\(\)/.test(database) && /advance_room/.test(database)],
   ["Frontend neimportuje serverový obsah rolí", !/content\.json|secretInstructions|targets/.test(frontend)],
@@ -50,6 +52,9 @@ const checks = [
   ["Supabase secret key se neposílá jako Bearer JWT", /serviceRoleKey\.startsWith\("sb_secret_"\)/.test(adminCreateRoom) && /headers\.Authorization = `Bearer \$\{serviceRoleKey\}`/.test(adminCreateRoom)],
   ["Vercel přepisuje /admin na aplikaci", vercelConfig.rewrites.some((rewrite) => rewrite.source === "/admin" && rewrite.destination === "/index.html")],
   ["Hlavní stránka nenabízí učitelský vstup", !/Jsem učitel\s*\/\s*učitelka/.test(app)],
+  ["Žákovský vstup nevyžaduje ani nepoužívá přezdívku", !/nickname|p_nickname|Přezdívka/.test(app) && /join_room", \{\s*p_code:/.test(app)],
+  ["Databáze ukládá hráče bez nicknames", /drop column nickname/i.test(playerMigration) && /create function public\.join_room\(p_code text\)/i.test(playerMigration)],
+  ["Učitelem nastavené časy řídí serverové termíny fází", /phase_durations jsonb/.test(playerMigration) && /configured_phase_seconds/.test(playerMigration) && /set_configured_phase_deadline/.test(playerMigration) && /p_phase_durations/.test(adminCreateRoom)],
   ["Veřejný obsah neobsahuje tajné sekce", !["secretInstructions", "feedback", "targets", "roles", "endings"].some((key) => key in publicContent)],
   ["Produkční bundle neobsahuje soukromé texty rolí", !privateTexts.some((text) => bundleText.includes(text))],
 ];

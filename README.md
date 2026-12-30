@@ -1,6 +1,6 @@
 # Odboj v buňce
 
-Mobilní webová výuková hra o domácím odboji v letech 1939–1945. Žáci se připojují kódem místnosti a přezdívkou; účty, e-maily ani příjmení nejsou potřeba.
+Mobilní webová výuková hra o domácím odboji v letech 1939–1945. Žáci se připojují pouze šestimístným kódem místnosti; nevyplňují jméno ani přezdívku.
 
 ## Nasazení na Vercel a Supabase
 
@@ -21,6 +21,8 @@ Nasazení se nastaví jednou. Potom žáci používají hlavní adresu webu a u�
    ```
 
 3. V Supabase otevřete **Project Settings → API** a připravte si Project URL, `anon`/publishable klíč a serverový `service_role`/secret klíč. `SUPABASE_URL` musí být základní Project URL bez `/rest/v1`. Pro `SUPABASE_SERVICE_ROLE_KEY` nepoužívejte veřejný `anon`/publishable klíč. `service_role`/secret nikdy nevkládejte do klientské proměnné s předponou `VITE_`.
+
+   Migrace vytvářejí herní tabulky, bezpečnostní politiky, odebírají ukládání přezdívek a přidávají nastavitelné časy fází řízené databázovým serverem.
 
 Úplný [obsah.json](./supabase/functions/_shared/content.json) včetně rolí, tajných pokynů a individuální zpětné vazby zůstává na serveru. Veřejný herní soubor obsahuje jen společné situace, volby a komentáře.
 
@@ -59,13 +61,19 @@ Vercel konfigurace přepisuje `/admin` na aplikaci a zároveň ponechává `/api
 ### 3. Před hodinou
 
 1. Učitel otevře `https://VAS-ADRESA.vercel.app/admin`, přihlásí se a založí místnost.
-2. Ukažte třídě šestimístný kód. Žáci na hlavní adrese zadají kód a přezdívku bez příjmení.
+2. Ukažte třídě šestimístný kód. Žáci na hlavní adrese zadají pouze kód a potvrdí ho klávesou Enter; žádné jméno ani přezdívku nepotřebují.
 3. V běžném režimu klikněte na **Automaticky rozdělit**; případné přesuny udělejte změnou buňky nebo role v seznamu. Buňka musí mít 4–5 hráčů, při čtyřech se nepoužije role 5. Pokud počet žáků nelze sestavit do čtveřic a pětic, aplikace nedovolí hru spustit.
 4. Klikněte na **Spustit hru**. Všechny buňky procházejí stejnými fázemi současně. Čas a fázi počítá server; učitel může hru pozastavit, přidat 30 sekund nebo ručně postoupit.
 5. Učitel vidí připojení, kdo v daném kole ještě nehlasoval, anonymní výsledky buněk, ukazatele a anonymní věty z 3. kola. Pro každou buňku lze zadat ústní otázku.
-6. Po uplynutí jedné hodiny se zpřístupní tlačítko pro smazání celé místnosti včetně hlasů, přezdívek a souhrnů.
+6. Po uplynutí jedné hodiny se zpřístupní tlačítko pro smazání celé místnosti včetně hlasů, anonymních hráčských záznamů a souhrnů.
 
-Zkušební režim zkrátí fáze na několik sekund a po volbě čtyř či pěti simulovaných hráčů předvyplní jejich anonymní hlasy. Se čtyřmi hráči je první výsledek remíza; v dalších kolech simulovaný hráč nehlasuje. Testovací místnost nepoužívejte pro výuku.
+Při zakládání místnosti může učitel nastavit délku startu, každé fáze 1. kola, společných fází 2.–6. kola i závěrečných částí. Hodnoty se zadávají v minutách po půl minutě (0,5–60 minut); server je uloží k místnosti a podle nich řídí čas. Výchozí hodnoty stále odpovídají 45minutové hodině. Zkušební režim zkrátí nastavené časy na 3 % (nejméně 2 sekundy) a po volbě čtyř či pěti simulovaných hráčů předvyplní jejich anonymní hlasy. Se čtyřmi hráči je první výsledek remíza; v dalších kolech simulovaný hráč nehlasuje. Testovací místnost nepoužívejte pro výuku.
+
+Po úpravě serverových souborů znovu nasaďte Edge Function, aby se uplatnila CORS oprava:
+
+```powershell
+npx supabase functions deploy private-content --project-ref VAS_PROJECT_REF
+```
 
 ## Zabezpečení a soukromí
 

@@ -13,7 +13,15 @@ import {
   type HostState,
   type PlayerAssignment,
 } from "../lib/backend";
-import { assignRoles, partitionIntoCells, type ChoiceId, type Metrics } from "../game";
+import {
+  assignRoles,
+  defaultPhaseDurations,
+  partitionIntoCells,
+  type ChoiceId,
+  type GamePhaseDurations,
+  type Metrics,
+  type RoundPhaseDurations,
+} from "../game";
 import type { Round } from "../types";
 
 interface PublicRound {
@@ -55,7 +63,6 @@ interface RoomCredentials {
 
 interface StudentCredentials {
   code: string;
-  nickname: string;
   roomId: string;
 }
 
@@ -138,12 +145,18 @@ export function App() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [student, setStudent] = useState<StudentCredentials | null>(null);
+  const [joinCode, setJoinCode] = useState("");
   const [host, setHost] = useState<RoomCredentials | null>(null);
   const [game, setGame] = useState<GameState | null>(null);
   const [hostState, setHostState] = useState<HostState | null>(null);
   const [privateData, setPrivateData] = useState<PlayerPrivate | null>(null);
   const [draft, setDraft] = useState<PlayerAssignment[]>([]);
   const [testMode, setTestMode] = useState(false);
+  const [phaseDurations, setPhaseDurations] = useState<GamePhaseDurations>(() => ({
+    ...defaultPhaseDurations,
+    round1: { ...defaultPhaseDurations.round1 },
+    round: { ...defaultPhaseDurations.round },
+  }));
   const [now, setNow] = useState(Date.now());
   const [serverTimeOffset, setServerTimeOffset] = useState(0);
 
@@ -210,8 +223,15 @@ export function App() {
       const savedStudent = sessionStorage.getItem(studentStorageKey);
       if (savedStudent) {
         try {
-          setStudent(JSON.parse(savedStudent) as StudentCredentials);
-          setMode("student");
+          const previous = JSON.parse(savedStudent) as Partial<StudentCredentials>;
+          if (typeof previous.code === "string" && typeof previous.roomId === "string") {
+            const credentials = { code: previous.code, roomId: previous.roomId };
+            setStudent(credentials);
+            sessionStorage.setItem(studentStorageKey, JSON.stringify(credentials));
+            setMode("student");
+          } else {
+            sessionStorage.removeItem(studentStorageKey);
+          }
         } catch {
           sessionStorage.removeItem(studentStorageKey);
         }
@@ -316,7 +336,7 @@ export function App() {
   const createRoom = async (isTest: boolean) => run(async () => {
     const code = randomRoomCode();
     const secret = randomSecret();
-    const created = await createRoomAsAdmin<{ id: string; code: string }>(code, secret, isTest);
+    const created = await createRoomAsAdmin<{ id: string; code: string }>(code, secret, isTest, phaseDurations);
     const credentials = { id: created.id, code: created.code, secret, testMode: isTest };
     setHost(credentials);
     setHostState(null);
@@ -324,13 +344,12 @@ export function App() {
     sessionStorage.setItem(hostStorageKey, JSON.stringify(credentials));
   });
 
-  const joinRoom = async (code: string, nickname: string) => run(async () => {
+  const joinRoom = async (code: string) => run(async () => {
     await requireSupabase();
     const joined = await rpc<{ room_id: string; code: string }>("join_room", {
       p_code: code.trim().toUpperCase(),
-      p_nickname: nickname.trim(),
     });
-    const credentials = { code: joined.code, nickname: nickname.trim(), roomId: joined.room_id };
+    const credentials = { code: joined.code, roomId: joined.room_id };
     setStudent(credentials);
     setMode("student");
     sessionStorage.setItem(studentStorageKey, JSON.stringify(credentials));
@@ -513,6 +532,7 @@ export function App() {
             <input type="checkbox" checked={testMode} onChange={(event) => setTestMode(event.target.checked)} />
             <span><strong>Zkušební režim</strong><small>Zkrácené časy a simulovaní hráči; nepoužívat pro ostrou hodinu.</small></span>
           </label>
+          <TimerSettings value={phaseDurations} onChange={setPhaseDurations} disabled={busy} />
           {!cloudReady && <div className="notice notice-warn">Aplikace není připojena k Supabase. Správce musí doplnit nastavení prostředí Vercelu.</div>}
           <button className="button primary wide" disabled={busy || !cloudReady} onClick={() => void createRoom(testMode)}>
             {busy ? "Zakládám…" : "Založit místnost"}
@@ -530,13 +550,26 @@ export function App() {
         <div className="eyebrow">Výuková hra · 1939–1945</div>
         <h1>Domácí odboj nebyl jeden hlas.</h1>
         <p>Společná rozhodnutí, tajné volby a skutečné osudy lidí v odboji.</p>
-        <div className="mode-grid">
-          <button className="mode-card" onClick={() => setMode("student")}>
-            <span className="mode-number">01</span>
-            <strong>Jsem žák / žákyně</strong>
-            <span>Připojit se k buňce kódem místnosti</span>
-          </button>
-        </div>
+        <form className="join-code-form" onSubmit={(event) => {
+          event.preventDefault();
+          void joinRoom(joinCode);
+        }}>
+          <label htmlFor="room-code">Kód místnosti</label>
+          <input
+            id="room-code"
+            value={joinCode}
+            onChange={(event) => setJoinCode(event.target.value.toUpperCase())}
+            disabled={busy || !cloudReady}
+            autoCapitalize="characters"
+            autoComplete="off"
+            maxLength={6}
+            minLength={6}
+            pattern="[A-Z0-9]{6}"
+            placeholder="Zadej šestimístný kód"
+            required
+          />
+          <p className="hint">Zadej kód a potvrď klávesou Enter.</p>
+        </form>
         {!cloudReady && (
           <div className="notice notice-warn">
             Aplikace zatím není připojena k Supabase. Pro spuštění hry musí správce nejdřív provést nastavení podle návodu v README.
@@ -546,7 +579,6 @@ export function App() {
       <section className="home-foot">
         <span>6 kol</span><span>45 minut</span><span>Buňky po 4–5</span><span>Bez účtů a e-mailů</span>
       </section>
-      {mode === "student" && <JoinDialog onCancel={() => setMode("home")} onJoin={joinRoom} busy={busy} />}
     </main>
   );
 }
@@ -568,26 +600,109 @@ function LoadingPanel({ message }: { message: string }) {
   return <section className="panel loading-panel"><span className="loader" />{message}</section>;
 }
 
-function JoinDialog({ onCancel, onJoin, busy }: {
-  onCancel: () => void;
-  onJoin: (code: string, nickname: string) => Promise<void>;
-  busy: boolean;
+function TimerSettings({
+  value, onChange, disabled,
+}: {
+  value: GamePhaseDurations;
+  onChange: (durations: GamePhaseDurations) => void;
+  disabled: boolean;
 }) {
-  const [code, setCode] = useState("");
-  const [nickname, setNickname] = useState("");
+  const phases: Array<{ key: keyof RoundPhaseDurations; label: string }> = [
+    { key: "reading", label: "Čtení" },
+    { key: "discussion", label: "Diskuze" },
+    { key: "voting", label: "Tajné hlasování" },
+    { key: "result", label: "Výsledek" },
+  ];
+  const changeRound = (round: "round1" | "round", phase: keyof RoundPhaseDurations, rawMinutes: string) => {
+    const minutes = Number(rawMinutes);
+    if (!Number.isFinite(minutes) || minutes < 0.5 || minutes > 60) return;
+    onChange({
+      ...value,
+      [round]: { ...value[round], [phase]: Math.round(minutes * 60) },
+    });
+  };
+  const minuteField = (label: string, seconds: number, update: (raw: string) => void) => (
+    <TimerMinuteField key={label} label={label} seconds={seconds} onChange={update} disabled={disabled} />
+  );
+  const roundFields = (title: string, round: "round1" | "round") => (
+    <fieldset className="timer-group" key={round}>
+      <legend>{title}</legend>
+      {phases.map(({ key, label }) => minuteField(
+        label,
+        value[round][key],
+        (raw) => changeRound(round, key, raw),
+      ))}
+    </fieldset>
+  );
+
   return (
-    <div className="dialog-scrim">
-      <form className="dialog panel" onSubmit={(event) => {
-        event.preventDefault();
-        void onJoin(code, nickname);
-      }}>
-        <div className="dialog-top"><div><div className="eyebrow">Připojení</div><h2>Vstup do místnosti</h2></div><button type="button" className="icon-button" onClick={onCancel} aria-label="Zavřít">×</button></div>
-        <label>Kód místnosti<input value={code} onChange={(event) => setCode(event.target.value)} autoCapitalize="characters" maxLength={6} required placeholder="např. K7M4QP" /></label>
-        <label>Přezdívka<input value={nickname} onChange={(event) => setNickname(event.target.value)} maxLength={24} required placeholder="Bez příjmení" /></label>
-        <p className="hint">Nepoužívej celé jméno ani příjmení. Po obnovení stránky se role načte zpět.</p>
-        <button className="button primary wide" disabled={busy || !cloudReady}>{busy ? "Připojuji…" : "Připojit se"}</button>
-      </form>
-    </div>
+    <section className="timer-settings" aria-label="Nastavení časů hry">
+      <div>
+        <h2>Časy fází</h2>
+        <p className="hint">Nastav délky v minutách (po půl minutě). Ve zkušebním režimu se časy automaticky zkrátí.</p>
+      </div>
+      <div className="timer-settings-grid">
+        <fieldset className="timer-group">
+          <legend>Začátek a závěr</legend>
+          {minuteField("Start a role", value.intro, (raw) => {
+            const minutes = Number(raw);
+            if (Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 60) {
+              onChange({ ...value, intro: Math.round(minutes * 60) });
+            }
+          })}
+          {minuteField("Odkrytí a epilog", value.epilogue, (raw) => {
+            const minutes = Number(raw);
+            if (Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 60) {
+              onChange({ ...value, epilogue: Math.round(minutes * 60) });
+            }
+          })}
+          {minuteField("Bleskové uzavření", value.closing, (raw) => {
+            const minutes = Number(raw);
+            if (Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 60) {
+              onChange({ ...value, closing: Math.round(minutes * 60) });
+            }
+          })}
+        </fieldset>
+        {roundFields("1. kolo", "round1")}
+        {roundFields("2.–6. kolo", "round")}
+      </div>
+    </section>
+  );
+}
+
+function TimerMinuteField({
+  label, seconds, onChange, disabled,
+}: {
+  label: string;
+  seconds: number;
+  onChange: (raw: string) => void;
+  disabled: boolean;
+}) {
+  const [minutes, setMinutes] = useState(String(seconds / 60));
+  useEffect(() => setMinutes(String(seconds / 60)), [seconds]);
+  return (
+    <label className="timer-setting">
+      <span>{label}</span>
+      <span className="timer-input-wrap">
+        <input
+          type="number"
+          min="0.5"
+          max="60"
+          step="0.5"
+          value={minutes}
+          disabled={disabled}
+          onChange={(event) => {
+            setMinutes(event.target.value);
+            onChange(event.target.value);
+          }}
+          onBlur={() => {
+            const value = Number(minutes);
+            if (!Number.isFinite(value) || value < 0.5 || value > 60) setMinutes(String(seconds / 60));
+          }}
+        />
+        <small>min</small>
+      </span>
+    </label>
   );
 }
 
@@ -635,7 +750,7 @@ function TeacherDashboard({
                 <button className="button secondary" disabled={busy || state.players.length > 0} onClick={() => onSeedTest(5)}>Simulovat 5 hráčů</button>
               </div>
             </div>
-          ) : state.players.length === 0 ? <p className="empty-state">Žáci se připojí kódem {room.code}. Jména se zobrazí jen v učitelském přehledu.</p> : (
+          ) : state.players.length === 0 ? <p className="empty-state">Žáci se připojí pouze kódem {room.code}; seznam zůstává anonymní.</p> : (
             <>
               <div className="button-row">
                 <button className="button secondary" disabled={!autoPossible} onClick={onAutoAssign}>Automaticky rozdělit</button>
@@ -645,13 +760,13 @@ function TeacherDashboard({
               {!autoPossible && <p className="notice notice-warn">Aktuální počet žáků nejde rozdělit do skupin po 4–5. Hru lze spustit po změně počtu hráčů.</p>}
               {cellErrors && <p className="hint">{cellErrors}</p>}
               <div className="roster-table">
-                <div className="roster-head"><span>Žák</span><span>Buňka</span><span>Role</span><span>Stav</span></div>
-                {state.players.map((player) => {
+                <div className="roster-head"><span>Hráč</span><span>Buňka</span><span>Role</span><span>Stav</span></div>
+                {state.players.map((player, index) => {
                   const assignment = draft.find((item) => item.user_id === player.id)
                     ?? { user_id: player.id, cell: "", role: 1 };
                   return (
                     <div className="roster-row" key={player.id}>
-                      <strong>{player.nickname}</strong>
+                      <strong>Hráč {index + 1}</strong>
                       <select value={assignment.cell} onChange={(event) => onUpdateAssignment(player.id, "cell", event.target.value)}>
                         <option value="">—</option>
                         {cellOptions.map((cell) => <option key={cell}>{cell}</option>)}
@@ -690,9 +805,9 @@ function TeacherDashboard({
                   <div className="section-title"><div><div className="eyebrow">{cell.label}</div><h2>{members.length} hráčů</h2></div><span className="agreement-chip">{cell.agreed ? `Domluva ${cell.agreed}` : "Bez domluvy"}</span></div>
                   <MetricBars metrics={cell.metrics as Metrics} />
                   {state.room.phase === "voting" && <p className="voting-status">{unvoted.length} hráčů ještě nehlasovalo</p>}
-                  <div className="live-roster">{members.map((player) => <div key={player.id}>
+                  <div className="live-roster">{members.map((player, index) => <div key={player.id}>
                     <span className={player.connected ? "online" : "offline"}>{player.connected ? "●" : "○"}</span>
-                    <span>{player.nickname}</span>
+                    <span>Hráč {index + 1}</span>
                     {state.room.phase === "voting" && <small>{player.hasVoted ? "hlas odeslán" : "čeká na hlas"}</small>}
                   </div>)}</div>
                   {cell.rounds.length > 0 && <TrustTable rounds={cell.rounds} />}
@@ -712,7 +827,7 @@ function TeacherDashboard({
       {state.room.canDelete && (
         <section className="panel delete-panel">
           <h2>Smazat data místnosti</h2>
-          <p>Po hodině od založení lze odstranit místnost, přezdívky, hlasy i souhrny.</p>
+          <p>Po hodině od založení lze odstranit místnost, hráčské záznamy, hlasy i souhrny.</p>
           <button className="button danger" disabled={busy} onClick={() => onAction("delete")}>Smazat všechna data</button>
         </section>
       )}
@@ -770,8 +885,11 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
   const [copied, setCopied] = useState(false);
   const round = rounds.find((entry) => entry.number === game.room.round);
   const seconds = remainingSeconds(game.room.phaseEndsAt, now + serverTimeOffset);
-  const discussionTotal = game.room.round === 1 ? 120 : 150;
-  const discussionAlert = game.room.round > 1 && game.room.phase === "discussion" && seconds !== null && seconds <= discussionTotal - 30;
+  const discussionTotal = game.room.round === 1
+    ? game.room.phaseDurations.round1.discussion
+    : game.room.phaseDurations.round.discussion;
+  const discussionAlert = game.room.round > 1 && game.room.phase === "discussion"
+    && seconds !== null && discussionTotal - seconds >= 120;
 
   useEffect(() => {
     setChoice("");
@@ -780,7 +898,7 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
   }, [game.room.round, game.room.phase]);
 
   if (game.room.state === "setup") {
-    return <section className="panel wait-panel"><div className="eyebrow">Místnost {game.room.code}</div><h1>Čekáme na učitele</h1><p>Jsi připojen/a jako <strong>{game.me.nickname}</strong>. Učitel právě rozděluje buňky a role.</p><PlayerRoster members={game.members} /></section>;
+    return <section className="panel wait-panel"><div className="eyebrow">Místnost {game.room.code}</div><h1>Čekáme na učitele</h1><p>Jsi připojen/a do hry. Učitel právě rozděluje buňky a role.</p><PlayerRoster members={game.members} /></section>;
   }
   if (game.room.state === "paused") {
     return <section className="panel wait-panel"><div className="eyebrow">Hra pozastavena</div><h1>Počkej na pokyn učitele</h1><RoleCard data={privateData} /><PlayerRoster members={game.members} /></section>;
@@ -788,7 +906,7 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
   if (game.room.phase === "intro" || game.room.round === 0) {
     return (
       <section className="panel intro-screen">
-        <div className="screen-heading"><div><div className="eyebrow">Místnost {game.room.code} · {game.me.nickname}</div><h1>Start a role</h1></div><Timer seconds={seconds} /></div>
+        <div className="screen-heading"><div><div className="eyebrow">Místnost {game.room.code}</div><h1>Start a role</h1></div><Timer seconds={seconds} /></div>
         <RoleCard data={privateData} />
         <p className="hint">Tvoje role a její linie jsou soukromé. Sdílej je ústně jen se svou buňkou.</p>
         <PlayerRoster members={game.members} />
@@ -809,7 +927,7 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
   return (
     <>
       <div className="player-head">
-        <div><div className="eyebrow">{game.cell.label} · {game.me.nickname}</div><h1>Kolo {round.number}</h1></div>
+        <div><div className="eyebrow">{game.cell.label}</div><h1>Kolo {round.number}</h1></div>
         <div className="timer-box"><span>{phaseNames[game.room.phase] ?? game.room.phase}</span><Timer seconds={seconds} /></div>
       </div>
       {game.room.testMode && <div className="notice notice-warn">ZKUŠEBNÍ REŽIM</div>}
@@ -911,7 +1029,7 @@ function RoleCard({ data, compact = false }: { data: PlayerPrivate | null; compa
 }
 
 function PlayerRoster({ members }: { members: GameState["members"] }) {
-  return <div className="member-list">{members.map((member, index) => <span key={`${member.nickname}-${index}`} className={member.connected ? "member online" : "member offline"}><i />{member.nickname}</span>)}</div>;
+  return <div className="member-list">{members.map((member) => <span key={member.seat} className={member.connected ? "member online" : "member offline"}><i />Hráč {member.seat}</span>)}</div>;
 }
 
 function Timer({ seconds, alert = false }: { seconds: number | null; alert?: boolean }) {
@@ -988,7 +1106,7 @@ function FinalScreen({ game, privateData, now, serverTimeOffset, copied, onCopy,
   return (
     <div className="final-page">
       <div className="player-head">
-        <div><div className="eyebrow">{game.cell?.label} · {game.me.nickname}</div><h1>Odkrytí a epilog</h1></div>
+        <div><div className="eyebrow">{game.cell?.label}</div><h1>Odkrytí a epilog</h1></div>
         <Timer seconds={seconds} />
       </div>
       <section className="panel">

@@ -3,6 +3,7 @@ import content from "../supabase/functions/_shared/content.json";
 import {
   applyEffects,
   assignRoles,
+  defaultPhaseDurations,
   initialMetrics,
   isValidVote,
   getPhaseDurations,
@@ -91,6 +92,18 @@ describe("pravidla hry", () => {
     expect(targetForRole(4, 3, content.targets)).toBe("A");
     const total = 180 + 300 + 5 * 360 + 180 + 240;
     expect(total).toBe(45 * 60);
+  });
+
+  it("použije nastavené časy fází a zkrátí je ve zkušebním režimu", () => {
+    const configured = {
+      ...defaultPhaseDurations,
+      intro: 300,
+      round1: { ...defaultPhaseDurations.round1, discussion: 180 },
+      round: { ...defaultPhaseDurations.round, result: 120 },
+    };
+    expect(getPhaseDurations(1, false, configured).discussion).toBe(180);
+    expect(getPhaseDurations(2, false, configured).result).toBe(120);
+    expect(getPhaseDurations(1, true, configured).discussion).toBe(5);
   });
 
   it("ve zdroji je všech šest kol, pět rolí a úplná matice osobních cílů", () => {

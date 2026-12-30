@@ -9,10 +9,16 @@ export default async function handler(request, response) {
     return sendJson(response, 401, { error: "Nejdřív se přihlaste jako učitel." });
   }
 
-  const { code, secret, testMode } = request.body ?? {};
+  const { code, secret, testMode, phaseDurations } = request.body ?? {};
+  const validDuration = (value) => Number.isInteger(value) && value >= 30 && value <= 3600;
+  const validRounds = (round) => round && ["reading", "discussion", "voting", "result"]
+    .every((phase) => validDuration(round[phase]));
   if (typeof code !== "string" || !/^[A-Z0-9]{6}$/.test(code)
     || typeof secret !== "string" || secret.length < 32
-    || typeof testMode !== "boolean") {
+    || typeof testMode !== "boolean"
+    || !phaseDurations || !validDuration(phaseDurations.intro)
+    || !validRounds(phaseDurations.round1) || !validRounds(phaseDurations.round)
+    || !validDuration(phaseDurations.epilogue) || !validDuration(phaseDurations.closing)) {
     return sendJson(response, 400, { error: "Neplatné údaje pro založení místnosti." });
   }
 
@@ -39,6 +45,7 @@ export default async function handler(request, response) {
         p_code: code,
         p_host_secret: secret,
         p_test_mode: testMode,
+        p_phase_durations: phaseDurations,
       }),
     });
   } catch {
