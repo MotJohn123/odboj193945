@@ -17,6 +17,7 @@ import {
 import {
   assignRoles,
   defaultPhaseDurations,
+  initialMetrics,
   partitionIntoCells,
   type ChoiceId,
   type GamePhaseDurations,
@@ -1017,7 +1018,10 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
             <h2>{result.winner ? `Většina zvolila ${result.winner}` : "Buňka se neshodla"}</h2>
             {result.notice && <p className={result.notice === "Buňka se neshodla" ? "notice notice-warn" : "notice"}>{result.notice}</p>}
             <div className="vote-counts">{(["A", "B", "C"] as const).map((id) => <div key={id}><strong>{id}</strong><span>{result.counts[id]}</span><small>hlasů</small></div>)}</div>
-            <MetricBars metrics={game.cell.metrics as Metrics} />
+            <MetricBars
+              metrics={game.cell.metrics as Metrics}
+              previousMetrics={game.rounds.find((entry) => entry.round_number === game.room.round - 1)?.metrics ?? initialMetrics}
+            />
             <h3>Společný komentář</h3><p className="story-text">{round.commentary}</p>
             {privateData.personalFeedback && <div className="personal-feedback"><div className="eyebrow">Soukromá zpětná vazba</div><p>{privateData.personalFeedback}</p></div>}
           </section>
@@ -1084,17 +1088,25 @@ function ChoiceList({ choices, disabled, selected, onSelect, compact = false }: 
   );
 }
 
-function MetricBars({ metrics }: { metrics: Metrics }) {
+function MetricBars({ metrics, previousMetrics }: { metrics: Metrics; previousMetrics?: Partial<Metrics> }) {
   return (
     <div className="metric-list">
+      {previousMetrics && <p className="metric-change-caption">Změna oproti předchozímu stavu</p>}
       {metricNames.map((name) => {
         const value = metrics[name] ?? 5;
-        return <div className="metric-row" key={name}>
+        const change = previousMetrics ? value - (previousMetrics[name] ?? 5) : null;
+        const level = value <= 3 ? "low" : value <= 6 ? "medium" : "high";
+        const changeLabel = change === null ? null : change > 0 ? `+${change}` : change < 0 ? `−${Math.abs(change)}` : "0";
+        const changeClass = change === null || change === 0 ? "is-steady" : change > 0 ? "is-up" : "is-down";
+        return <div className={`metric-row${change === null ? "" : " has-delta"}`} key={name}>
           <span>{name === "Bezpečí" ? "Bezpečí civilistů" : name}</span>
-          <div className="metric-track" role="progressbar" aria-valuemin={0} aria-valuemax={10} aria-valuenow={value} aria-label={name}>
+          <div className={`metric-track is-${level}`} role="progressbar" aria-valuemin={0} aria-valuemax={10} aria-valuenow={value} aria-label={name}>
             <i style={{ width: `${value * 10}%` }} />
           </div>
           <strong>{value}/10</strong>
+          {changeLabel !== null && <small className={`metric-delta ${changeClass}`} aria-label={`Změna oproti předchozímu stavu: ${changeLabel === "0" ? "beze změny" : changeLabel}`}>
+            {changeLabel === "0" ? "±0" : changeLabel}
+          </small>}
         </div>;
       })}
     </div>
