@@ -153,7 +153,7 @@ blockquote span { color: var(--muted); font-size: 11px; display: block; margin-b
 .role-card p { margin: 12px 0 0; line-height: 1.6; }
 .role-badge { flex: 0 0 auto; border-radius: 8px; background: var(--green-dark); color: white; font: 700 12px "Manrope", sans-serif; padding: 8px; }
 .role-card.compact { background: transparent; border: 0; padding: 0; }
-.role-card.compact .role-photo { display: none; }
+.role-card.compact .role-photo { max-height: 180px; margin-bottom: 10px; }
 .role-card.compact p { display: none; }
 .role-card.compact h2 { font-size: 17px; }
 .choice-list { display: grid; gap: 10px; margin: 14px 0; }
