@@ -29,7 +29,7 @@ interface PublicRound {
   number: number;
   title: string;
   publicSituation: string;
-  choices: Round["choices"];
+  choices: Array<Pick<Round["choices"][number], "id" | "text">>;
   commentary: string;
 }
 
@@ -39,6 +39,7 @@ interface PlayerPrivate {
     title: string;
     label: string;
     card: string;
+    secretInfo: string;
     firstLabel: string;
     secondLabel: string | null;
     sourceNote: string;
@@ -50,6 +51,7 @@ interface PlayerPrivate {
     fate: string;
     nextLabel: string;
     nextCard: string;
+    nextSecretInfo: string;
     sharedText: string;
   } | null;
   epilogue: { text: string; general: boolean; label: string; endingText: string } | null;
@@ -70,10 +72,6 @@ interface StudentCredentials {
 const hostStorageKey = "odboj-host-room";
 const studentStorageKey = "odboj-student-room";
 const isAdminRoute = window.location.pathname.replace(/\/+$/, "") === "/admin";
-const labels = [
-  "Dohodnuté rozhodnutí s ostatními členy",
-  "Vlastní rozhodnutí proti dohodnutému cíli.",
-];
 const metricNames = ["Utajení", "Spojení", "Morálka", "Bezpečí"] as const;
 const phaseNames: Record<string, string> = {
   setup: "Příprava",
@@ -83,7 +81,6 @@ const phaseNames: Record<string, string> = {
   voting: "Tajné hlasování",
   result: "Výsledek",
   epilogue: "Odkrytí a epilog",
-  closing: "Bleskové uzavření",
   done: "Hotovo",
   paused: "Pauza",
 };
@@ -489,10 +486,9 @@ export function App() {
                 await rpc("set_agreed_choice", { p_choice: choice });
                 await loadStudent();
               })}
-              onVote={(choice, label, reflection) => run(async () => {
+              onVote={(choice, reflection) => run(async () => {
                 await rpc("submit_vote", {
                   p_choice: choice,
-                  p_reason: label,
                   p_reflection: reflection,
                 });
                 await loadStudent();
@@ -669,23 +665,11 @@ function TimerSettings({
       </div>
       <div className="timer-settings-grid">
         <fieldset className="timer-group">
-          <legend>Začátek a závěr</legend>
+          <legend>Začátek</legend>
           {minuteField("Start a role", value.intro, (raw) => {
             const minutes = Number(raw);
             if (Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 60) {
               onChange({ ...value, intro: Math.round(minutes * 60) });
-            }
-          })}
-          {minuteField("Odkrytí a epilog", value.epilogue, (raw) => {
-            const minutes = Number(raw);
-            if (Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 60) {
-              onChange({ ...value, epilogue: Math.round(minutes * 60) });
-            }
-          })}
-          {minuteField("Bleskové uzavření", value.closing, (raw) => {
-            const minutes = Number(raw);
-            if (Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 60) {
-              onChange({ ...value, closing: Math.round(minutes * 60) });
             }
           })}
         </fieldset>
@@ -904,11 +888,10 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
   serverTimeOffset: number;
   busy: boolean;
   onAgree: (choice: ChoiceId) => void;
-  onVote: (choice: ChoiceId, label: string, reflection: string) => void;
+  onVote: (choice: ChoiceId, reflection: string) => void;
   onExit: () => void;
 }) {
   const [choice, setChoice] = useState<ChoiceId | "">("");
-  const [reason, setReason] = useState("");
   const [reflection, setReflection] = useState("");
   const [copied, setCopied] = useState(false);
   const round = rounds.find((entry) => entry.number === game.room.round);
@@ -921,7 +904,6 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
 
   useEffect(() => {
     setChoice("");
-    setReason("");
     setReflection("");
   }, [game.room.round, game.room.phase]);
 
@@ -936,13 +918,14 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
       <section className="panel intro-screen">
         <div className="screen-heading"><div><div className="eyebrow">Místnost {game.room.code}</div><h1>Start a role</h1></div><Timer seconds={seconds} /></div>
         <RoleCard data={privateData} />
-        <p className="hint">Tvoje role a její linie jsou soukromé. Sdílej je ústně jen se svou buňkou.</p>
+        {privateData?.role.secretInfo && <div className="private-box"><div className="private-label">Tajná informace</div><p>{privateData.role.secretInfo}</p></div>}
+        <p className="hint">Veřejné informace přečti své buňce. Tajné informace a pokyny si nech pro sebe.</p>
         <PlayerRoster members={game.members} />
       </section>
     );
   }
-  if (game.room.phase === "epilogue" || game.room.phase === "closing" || game.room.phase === "done") {
-    return <FinalScreen game={game} privateData={privateData} now={now} serverTimeOffset={serverTimeOffset} copied={copied} onCopy={async () => {
+  if (game.room.phase === "epilogue" || game.room.phase === "done") {
+    return <FinalScreen game={game} privateData={privateData} copied={copied} onCopy={async () => {
       await navigator.clipboard.writeText(`Místnost ${game.room.code} · ${game.cell?.label ?? ""}`);
       setCopied(true);
     }} onExit={onExit} />;
@@ -978,7 +961,8 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
       <section className="private-box">
         <div className="private-label"><span className="lock-icon" aria-hidden="true">▣</span> Pouze pro tvé oči</div>
         <RoleCard data={privateData} compact />
-        <p>{privateData.secretInstruction}</p>
+        {privateData.role.secretInfo && <p><strong>Tajný cíl role:</strong> {privateData.role.secretInfo}</p>}
+        <p><strong>Tajný pokyn kola:</strong> {privateData.secretInstruction}</p>
       </section>
 
       {game.room.phase === "discussion" && (
@@ -995,25 +979,25 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
           <div className="eyebrow">Tajné hlasování</div>
           <h2>Vyber vlastní rozhodnutí</h2>
           <p className="hint">Domluvená volba buňky: <strong>{game.cell.agreed_choice ?? "nezapsána"}</strong>. Tvůj hlas uvidíš jen ty.</p>
+          {choice && game.cell.agreed_choice && (
+            <p className={choice === game.cell.agreed_choice ? "notice notice-success" : "notice notice-warn"}>
+              {choice === game.cell.agreed_choice
+                ? "Vybíráš domluvenou volbu buňky."
+                : "Tato volba jde proti domluvě buňky."}
+            </p>
+          )}
           {game.hasVoted ? (
             <div className="notice notice-success">Hlas je uložen. Většina se počítá až po uzavření hlasování.</div>
           ) : (
             <form onSubmit={(event) => {
               event.preventDefault();
-              if (choice && reason) onVote(choice, reason, reflection);
+              if (choice) onVote(choice, reflection);
             }}>
               <ChoiceList choices={round.choices} disabled={false} selected={choice || null} onSelect={(value) => setChoice(value)} />
-              <fieldset className="reason-field">
-                <legend>Povinný štítek důvodu</legend>
-                {labels.map((label) => <label className="radio-card" key={label}>
-                  <input type="radio" name="reason" value={label} checked={reason === label} onChange={() => setReason(label)} />
-                  <span>{label}</span>
-                </label>)}
-              </fieldset>
               {round.number === 3 && <label>Proč bys žádosti o úkryt vyhověl/a, nebo ji odmítl/a? <span className="char-count">{reflection.length}/80</span>
                 <textarea maxLength={80} rows={3} value={reflection} onChange={(event) => setReflection(event.target.value)} required placeholder="Jedna věta, nejvýše 80 znaků" />
               </label>}
-              <button className="button primary wide" disabled={busy || !game.cell.agreed_choice || !choice || !reason || (round.number === 3 && !reflection.trim())}>Odeslat tajný hlas</button>
+              <button className="button primary wide" disabled={busy || !game.cell.agreed_choice || !choice || (round.number === 3 && !reflection.trim())}>Odeslat tajný hlas</button>
             </form>
           )}
         </section>
@@ -1036,6 +1020,7 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
               {privateData.generationTransition.fate && <p><strong>Osud první generace:</strong> {privateData.generationTransition.fate}</p>}
               <h3>{privateData.generationTransition.nextLabel}</h3>
               <p>{privateData.generationTransition.nextCard}</p>
+              {privateData.generationTransition.nextSecretInfo && <p><strong>Tajná informace nové role:</strong> {privateData.generationTransition.nextSecretInfo}</p>}
             </section>
           )}
         </>
@@ -1050,7 +1035,7 @@ function RoleCard({ data, compact = false }: { data: PlayerPrivate | null; compa
   return (
     <div className={`role-card${compact ? " compact" : ""}`}>
       <div className="role-card-top"><span className="role-badge">Role {data.role.id}</span><div><div className="eyebrow">{data.role.title}</div><h2>{data.role.label}</h2></div></div>
-      <p>{data.role.card}</p>
+      <p><strong>Přečti buňce:</strong> {data.role.card}</p>
       {data.role.sourceNote && <p className="source-note">Pramen / obrázek: {data.role.sourceNote}</p>}
     </div>
   );
@@ -1065,7 +1050,7 @@ function Timer({ seconds, alert = false }: { seconds: number | null; alert?: boo
 }
 
 function ChoiceList({ choices, disabled, selected, onSelect, compact = false }: {
-  choices: Round["choices"];
+  choices: Array<Pick<Round["choices"][number], "id" | "text">>;
   disabled: boolean;
   selected: ChoiceId | null;
   onSelect: (choice: ChoiceId) => void;
@@ -1121,21 +1106,17 @@ function TrustTable({ rounds }: { rounds: GameState["rounds"] }) {
   );
 }
 
-function FinalScreen({ game, privateData, now, serverTimeOffset, copied, onCopy, onExit }: {
+function FinalScreen({ game, privateData, copied, onCopy, onExit }: {
   game: GameState;
   privateData: PlayerPrivate | null;
-  now: number;
-  serverTimeOffset: number;
   copied: boolean;
   onCopy: () => void;
   onExit: () => void;
 }) {
-  const seconds = remainingSeconds(game.room.phaseEndsAt, now + serverTimeOffset);
   return (
     <div className="final-page">
       <div className="player-head">
         <div><div className="eyebrow">{game.cell?.label}</div><h1>Odkrytí a epilog</h1></div>
-        <Timer seconds={seconds} />
       </div>
       <section className="panel">
         <div className="eyebrow">Veřejný souhrn buňky</div><h2>Tabulka důvěry</h2>
@@ -1152,6 +1133,7 @@ function FinalScreen({ game, privateData, now, serverTimeOffset, copied, onCopy,
       </section>
       {game.room.oralQuestion && <section className="panel oral-question"><div className="eyebrow">Otázka učitele pro buňku</div><h2>{game.room.oralQuestion}</h2></section>}
       <section className="panel metric-summary"><div className="eyebrow">Stav buňky na konci hry</div><MetricBars metrics={game.cell?.metrics as Metrics ?? { Utajení: 5, Spojení: 5, Morálka: 5, Bezpečí: 5 }} /></section>
+      <section className="panel"><div className="eyebrow">Společné body buňky</div><h2>{game.cell?.score_points ?? 0} bodů</h2><p>Body se přičítají na začátku každého kola podle stavu ukazatelů.</p></section>
       <div className="button-row final-actions">
         <button className="button secondary" onClick={() => window.print()}>Tisk / uložit jako PDF</button>
         <button className="button secondary" onClick={() => void onCopy()}>{copied ? "Kód zkopírován" : "Zkopírovat kód místnosti"}</button>

@@ -5,10 +5,10 @@ import {
   assignRoles,
   defaultPhaseDurations,
   initialMetrics,
-  isValidVote,
   getPhaseDurations,
   partitionIntoCells,
   resolveRound,
+  scoreMetrics,
   targetForRole,
 } from "./game";
 import type { Round } from "./types";
@@ -44,10 +44,10 @@ describe("pravidla hry", () => {
 
   it("při remíze nevybere vítěze a změní pouze Morálku a Spojení", () => {
     const result = resolveRound(sampleRound, initialMetrics, [
-      { playerId: "a", choice: "A", label: content.generalRules.labels[0] },
-      { playerId: "b", choice: "B", label: content.generalRules.labels[0] },
-      { playerId: "c", choice: "A", label: content.generalRules.labels[0] },
-      { playerId: "d", choice: "B", label: content.generalRules.labels[0] },
+      { playerId: "a", choice: "A" },
+      { playerId: "b", choice: "B" },
+      { playerId: "c", choice: "A" },
+      { playerId: "d", choice: "B" },
     ], "A");
     expect(result.winner).toBeNull();
     expect(result.notice).toBe("Buňka se neshodla");
@@ -63,35 +63,34 @@ describe("pravidla hry", () => {
     });
     const result = resolveRound(sampleRound, {
       Utajení: 0, Spojení: 0, Morálka: 0, Bezpečí: 10,
-    }, [{ playerId: "x", choice: "C", label: content.generalRules.labels[0] }], "C");
+    }, [{ playerId: "x", choice: "C" }], "C");
     expect(result.metrics).toEqual({ Utajení: 2, Spojení: 0, Morálka: 0, Bezpečí: 10 });
   });
 
   it("nepočítá chybějící hlas do většiny", () => {
     const votes = [
-      { playerId: "a", choice: "B" as const, label: content.generalRules.labels[0] },
-      { playerId: "b", choice: "B" as const, label: content.generalRules.labels[0] },
-      { playerId: "c", choice: "A" as const, label: content.generalRules.labels[0] },
+      { playerId: "a", choice: "B" as const },
+      { playerId: "b", choice: "B" as const },
+      { playerId: "c", choice: "A" as const },
     ];
     const result = resolveRound(sampleRound, initialMetrics, votes, "B");
     expect(result.counts).toEqual({ A: 1, B: 2, C: 0 });
   });
 
-  it("vyžaduje oba štítky a ve 3. kole větu do 80 znaků", () => {
-    expect(isValidVote("A", content.generalRules.labels[0], 3, "Pomohl bych.")).toBe(true);
-    expect(isValidVote("A", content.generalRules.labels[0], 3, "")).toBe(false);
-    expect(isValidVote("A", content.generalRules.labels[1], 3, "x".repeat(81))).toBe(false);
-    expect(isValidVote("B", "jiný štítek", 1, "")).toBe(false);
+  it("přiděluje body buňky za jednotlivé ukazatele na začátku kola", () => {
+    expect(scoreMetrics({ Utajení: 9, Spojení: 6, Morálka: 3, Bezpečí: 0 })).toBe(0);
+    expect(scoreMetrics({ Utajení: 10, Spojení: 8, Morálka: 5, Bezpečí: 4 })).toBe(3);
+    expect(scoreMetrics({ Utajení: 0, Spojení: 0, Morálka: 3, Bezpečí: 3 })).toBe(-6);
   });
 
-  it("časování odpovídá 45 minutám a cíle osobních linií čte z tabulky", () => {
+  it("závěrečný epilog není časovanou herní fází", () => {
     const first = getPhaseDurations(1, false);
     const standard = getPhaseDurations(2, false);
     expect(Object.values(first).reduce((sum, duration) => sum + duration, 0)).toBe(300);
     expect(Object.values(standard).reduce((sum, duration) => sum + duration, 0)).toBe(360);
     expect(targetForRole(4, 3, content.targets)).toBe("A");
-    const total = 180 + 300 + 5 * 360 + 180 + 240;
-    expect(total).toBe(45 * 60);
+    const total = 180 + 300 + 5 * 360;
+    expect(total).toBe(38 * 60);
   });
 
   it("použije nastavené časy fází a zkrátí je ve zkušebním režimu", () => {
@@ -112,5 +111,6 @@ describe("pravidla hry", () => {
     expect(content.targets).toHaveLength(5);
     expect(content.rounds.every((round) => round.choices.length === 3)).toBe(true);
     expect(content.rounds.every((round) => Object.keys(round.secretInstructions).length === 5)).toBe(true);
+    expect(content.roles.every((role) => role.first.publicInfo && role.first.secretInfo)).toBe(true);
   });
 });

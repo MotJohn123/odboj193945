@@ -15,22 +15,17 @@ export interface GamePhaseDurations {
   intro: number;
   round1: RoundPhaseDurations;
   round: RoundPhaseDurations;
-  epilogue: number;
-  closing: number;
 }
 
 export const defaultPhaseDurations: GamePhaseDurations = {
   intro: 180,
   round1: { reading: 60, discussion: 120, voting: 60, result: 60 },
   round: { reading: 60, discussion: 150, voting: 60, result: 90 },
-  epilogue: 180,
-  closing: 240,
 };
 
 export interface Vote {
   playerId: string;
   choice: ChoiceId;
-  label: string;
   reflection?: string;
 }
 
@@ -58,6 +53,16 @@ const metricKeys: Record<string, MetricName> = {
 
 export function clampMetric(value: number): number {
   return Math.max(0, Math.min(10, value));
+}
+
+export function scoreMetrics(metrics: Metrics): number {
+  return Object.values(metrics).reduce((score, value) => {
+    if (value === 0) return score - 2;
+    if (value <= 3) return score - 1;
+    if (value >= 9) return score + 2;
+    if (value >= 6) return score + 1;
+    return score;
+  }, 0);
 }
 
 export function applyEffects(metrics: Metrics, effects: string): Metrics {
@@ -111,18 +116,6 @@ export function resolveRound(
       ? `${disagreement} hlasů šlo mimo domluvenou linii`
       : "",
   };
-}
-
-export function isValidVote(
-  choice: ChoiceId,
-  label: string,
-  roundNumber: number,
-  reflection: string,
-): boolean {
-  if (!["A", "B", "C"].includes(choice)) return false;
-  if (!["Dohodnuté rozhodnutí s ostatními členy", "Vlastní rozhodnutí proti dohodnutému cíli."].includes(label)) return false;
-  if (roundNumber === 3 && (!reflection.trim() || reflection.trim().length > 80)) return false;
-  return true;
 }
 
 export function assignRoles(playerCount: number): number[] {

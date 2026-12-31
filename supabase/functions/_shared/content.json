@@ -1,80 +1,95 @@
 {
-  "source": "navrh_hry.md",
+  "source": "data/",
   "roles": [
     {
       "id": 1,
       "title": "Vojensko-sabotážní křídlo (západní linie)",
       "first": {
         "label": "pplk. Josef Mašín st. (1896–1942)",
-        "card": "Bývalý ruský legionář a velitel dělostřelců, který odmítl kapitulaci v březnu 1939. V rámci Obrany národa a trojice zvané Tři králové sháníš zbraně, vyrábíš sabotážní nálože a držíš vlastní vysílačku Sparta II. Dáváš přednost tvrdé akci před vyčkáváním.",
+        "publicInfo": "Bývalý ruský legionář a velitel dělostřelců, který odmítl kapitulaci v březnu 1939. V rámci Obrany národa a trojice zvané Tři králové shání zbraně, vyrábí sabotážní nálože a drží vlastní vysílačku Sparta II.",
+        "secretInfo": "Dáváš přednost tvrdé akci před vyčkáváním.",
         "fateAfterRound3": "Zatčen 13. května 1941 v pražských Nuslích, když střelbou kryl ústup druhů; popraven 30. června 1942 na Kobyliské střelnici."
       },
       "second": {
         "label": "kpt. gšt. Josef Robotka (1906–1952)",
-        "card": "Důstojník generálního štábu a organizační opora Rady tří, který na podzim 1944 přebírá po těžkých ztrátách vojenské vedení sítě. Spojuješ konspiraci s přípravou povstání a nedůvěřuješ sovětskému zřízení."
+        "publicInfo": "Důstojník generálního štábu a organizační opora Rady tří, který na podzim 1944 přebírá po těžkých ztrátách vojenské vedení sítě.",
+        "secretInfo": "Spojuješ konspiraci s přípravou povstání a nedůvěřuješ sovětskému zřízení."
       },
       "sourceNote": "",
-      "epilog": "Josef Mašín byl po válce a v roce 2005 in memoriam povýšen do generálských hodností. Josefa Robotku komunistický režim v roce 1949 propustil z armády a zatkl; ve vykonstruovaném procesu za velezradu a vyzvědačství byl odsouzen k smrti a 12. listopadu 1952 popraven na Pankráci (rehabilitován 1991, Řád Bílého lva 1997)."
+      "epilog": "Josef Mašín byl po válce a v roce 2005 in memoriam povýšen do generálských hodností. Josefa Robotku komunistický režim v roce 1949 propustil z armády a zatkl; ve vykonstruovaném procesu za velezradu a vyzvědačství byl odsouzen k smrti a 12. listopadu 1952 popraven na Pankráci (rehabilitován 1991, Řád Bílého lva 1997).",
+      "epilogueGeneral": false
     },
     {
       "id": 2,
       "title": "Civilně-tisková autonomie (občanská linie)",
       "first": {
         "label": "Irena „Inka“ Bernášková, krycí jméno Američanka (1904–1942)",
-        "card": "Dcera grafika Vojtěcha Preissiga. Po zatčení zakladatelů časopisu V boj vedeš jeho civilní spořilovskou větev a převádíš ohrožené lidi na Slovensko. Odmítáš plně se podřídit vojenskému velení — věříš, že oddělené redakce lépe přežijí zátah gestapa.",
+        "publicInfo": "Dcera grafika Vojtěcha Preissiga. Po zatčení zakladatelů časopisu V boj vede civilní spořilovskou větev a převádí ohrožené lidi na Slovensko.",
+        "secretInfo": "Odmítáš plně se podřídit vojenskému velení — věříš, že oddělené redakce lépe přežijí zátah gestapa.",
         "fateAfterRound3": "Zatčena 21. září 1940 s falešnými doklady, 5. března 1942 jako první Češka odsouzena berlínským lidovým soudem k smrti a 26. srpna 1942 popravena gilotinou v Plötzensee."
       },
       "second": {
         "label": "Civilní tisková a zpravodajská spojka (archetyp inspirovaný ženami v síti R3 a Zpravodajské brigády)",
-        "card": "Navazuješ na civilní tradici ilegálního tisku a předáváš zprávy, potravinové lístky i seznamy lidí pro budoucí národní výbory. Hlídáš hlavně to, aby civilní pomoc nesloužila mocenskému boji po válce."
+        "publicInfo": "Navazuješ na civilní tradici ilegálního tisku a předáváš zprávy, potravinové lístky i seznamy lidí pro budoucí národní výbory.",
+        "secretInfo": "Hlídáš hlavně to, aby civilní pomoc nesloužila mocenskému boji po válce."
       },
       "sourceNote": "",
-      "epilog": "Manžel Inky Bernáškové zemřel v Buchenwaldu a otec Vojtěch Preissig v Dachau; v roce 1998 udělil prezident Václav Havel Ireně Bernáškové medaili Za hrdinství in memoriam. U civilních spojek po válce rozhodovalo, ke kterému proudu národní fronty a archivů se jejich buňka přiklonila."
+      "epilog": "Manžel Inky Bernáškové zemřel v Buchenwaldu a otec Vojtěch Preissig v Dachau; v roce 1998 udělil prezident Václav Havel Ireně Bernáškové medaili Za hrdinství in memoriam. U civilních spojek po válce rozhodovalo, ke kterému proudu národní fronty a archivů se jejich buňka přiklonila.",
+      "epilogueGeneral": true
     },
     {
       "id": 3,
       "title": "Právnicko-politický „most“ (středová nekomunistická linie — hraje všech 6 kol)",
       "first": {
         "label": "JUDr. Josef Grňa, krycí jméno Jan Gabriel (1897–1967)",
-        "card": "Právník a profesor brněnské techniky z moravského vedení Petičního výboru Věrni zůstaneme (PVVZ), od října 1941 v trvalé ilegalitě pod falešnou občanskou legitimací. V roce 1944 spoluzakládáš Radu tří. Snažíš se propojit vojenský odboj, civilisty i zahraniční spojence bez ztráty kontroly nad vlastním regionem.",
+        "publicInfo": "Právník a profesor brněnské techniky z moravského vedení Petičního výboru Věrni zůstaneme (PVVZ), od října 1941 v trvalé ilegalitě pod falešnou občanskou legitimací. V roce 1944 spoluzakládáš Radu tří.",
+        "secretInfo": "Snažíš se propojit vojenský odboj, civilisty i zahraniční spojence bez ztráty kontroly nad vlastním regionem.",
         "fateAfterRound3": ""
       },
       "second": {
         "label": "",
-        "card": ""
+        "publicInfo": "",
+        "secretInfo": ""
       },
       "sourceNote": "",
-      "epilog": "Přežil celou okupaci a byl vyznamenán mimo jiné Československým válečným křížem 1939 a Řádem SNP I. třídy. Přesto ho v lednu 1950 zatkla StB: roku 1951 byl nejprve odsouzen na rok a Nejvyšším soudem následně na 2,5 roku vězení za to, že úřadům nenahlásil údajnou protistátní činnost ostatních (včetně někdejšího partyzánského druha Cyrila Musila, který uprchl do zahraničí); rodina byla násilně vystěhována. Propuštěn ze zdravotních důvodů v červenci 1952, rehabilitován v roce 1965, roku 1991 oceněn Řádem T. G. Masaryka II. třídy in memoriam."
+      "epilog": "Přežil celou okupaci a byl vyznamenán mimo jiné Československým válečným křížem 1939 a Řádem SNP I. třídy. Přesto ho v lednu 1950 zatkla StB: roku 1951 byl nejprve odsouzen na rok a Nejvyšším soudem následně na 2,5 roku vězení za to, že úřadům nenahlásil údajnou protistátní činnost ostatních (včetně někdejšího partyzánského druha Cyrila Musila, který uprchl do zahraničí); rodina byla násilně vystěhována. Propuštěn ze zdravotních důvodů v červenci 1952, rehabilitován v roce 1965, roku 1991 oceněn Řádem T. G. Masaryka II. třídy in memoriam.",
+      "epilogueGeneral": false
     },
     {
       "id": 4,
       "title": "Východní zpravodajská linie (proměnlivá strategie 1939 → 1941 → 1944)",
       "first": {
         "label": "mjr. RNDr. Josef Jedlička (1897–1942)",
-        "card": "Legionář, meteorolog a zkušený zpravodajec blízký Třem králům i Obraně národa. Vedeš zpravodajskou skupinu Julek a zajišťuješ paralelní předávání vojenských zpráv směrem na SSSR — od června 1941 už přímo jako klíčový rezident sovětské rozvědky GRU v protektorátu se dvěma vysílačkami.",
+        "publicInfo": "Legionář, meteorolog a zkušený zpravodajec blízký Třem králům i Obraně národa. Vedeš zpravodajskou skupinu Julek.",
+        "secretInfo": "Zajišťuješ paralelní předávání vojenských zpráv směrem na SSSR — od června 1941 už přímo jako klíčový rezident sovětské rozvědky GRU v protektorátu se dvěma vysílačkami.",
         "fateAfterRound3": "Zatčen gestapem 8. října 1941 (některé zdroje uvádějí 9. října), následovala vlna zatýkání v jeho síti; popraven 30. června 1942 na Kobyliské střelnici spolu s plk. Josefem Churavým."
       },
       "second": {
         "label": "kpt. gšt. Karel Veselý-Štainer, krycí jména Karel / Richard (1906–1993)",
-        "card": "Odvážný, ale prchlivý levicový důstojník a člen KSČ, který na podzim 1944 přebírá funkci vojenského zmocněnce Rady tří pro Čechy. Zklamání z nedostatku zbraní ze Západu tě přibližuje domácí levici a Moskvě; prosazuješ rozhodnou akci a rychlé převzetí moci."
+        "publicInfo": "Odvážný, ale prchlivý levicový důstojník a člen KSČ, který na podzim 1944 přebírá funkci vojenského zmocněnce Rady tří pro Čechy.",
+        "secretInfo": "Zklamání z nedostatku zbraní ze Západu tě přibližuje domácí levici a Moskvě; prosazuješ rozhodnou akci a rychlé převzetí moci."
       },
       "sourceNote": "",
-      "epilog": "Paradox dějin — ačkoliv po válce působil na ministerstvu vnitra jako velitel SNB v Praze a později na ministerstvu obrany a byl členem KSČ, v létě 1949 byl zatčen, degradován na vojína v záloze a až do roku 1953 nezákonně vězněn komunistickým režimem. Po propuštění pracoval jako dělník; rehabilitován v roce 1965, roku 1966 dostal Řád práce a v 70. letech byl odstaven z veřejného života."
+      "epilog": "Paradox dějin — ačkoliv po válce působil na ministerstvu vnitra jako velitel SNB v Praze a později na ministerstvu obrany a byl členem KSČ, v létě 1949 byl zatčen, degradován na vojína v záloze a až do roku 1953 nezákonně vězněn komunistickým režimem. Po propuštění pracoval jako dělník; rehabilitován v roce 1965, roku 1966 dostal Řád práce a v 70. letech byl odstaven z veřejného života.",
+      "epilogueGeneral": false
     },
     {
       "id": 5,
       "title": "Místní civilista na hranici (volitelná role pro 5člennou buňku)",
       "first": {
         "label": "Železničář a místní kolportér (archetyp)",
-        "card": "Bez tebe by se ilegální V boj nedostal z Prahy do krajů ani přes hranice. Nejsi politik ani profesionální agent — chceš, aby okupanti padli, ale především hlídáš vlastní vesnici, depo a rodinu před udavači.",
+        "publicInfo": "Bez tebe by se ilegální V boj nedostal z Prahy do krajů ani přes hranice. Nejsi politik ani profesionální agent.",
+        "secretInfo": "Chceš, aby okupanti padli, ale především hlídáš vlastní vesnici, depo a rodinu před udavači.",
         "fateAfterRound3": ""
       },
       "second": {
         "label": "hajný Jan Křenovský (Čeladná, Valašsko)",
-        "card": "Znáš každou stezku v beskydských lesích. Pomáháš partyzánskému oddílu Jana Žižky při přechodu ze Slovenska na Moravu a ukrýváš raněného velitele Dajana Bajanoviče Murzina. Vidíš však odboj střízlivě — víš, že chyby a neopatrnost partyzánů odnesou místní lidé."
+        "publicInfo": "Znáš každou stezku v beskydských lesích. Pomáháš partyzánskému oddílu Jana Žižky při přechodu ze Slovenska na Moravu a ukrýváš raněného velitele Dajana Bajanoviče Murzina.",
+        "secretInfo": "Vidíš však odboj střízlivě — víš, že chyby a neopatrnost partyzánů odnesou místní lidé."
       },
       "sourceNote": "Odkaz na jeho střízlivé paměti uložené v Moravském zemském muzeu (kontrast proti poválečné propagandě).",
-      "epilog": "Civilní pomocníci na Valašsku nesli v závěru války přímou tíhu odvetných operací a konfidentských sítí; poválečné knihy o partyzánské brigádě jejich roli často zastínily či nekriticky přikrášlily."
+      "epilog": "Civilní pomocníci na Valašsku nesli v závěru války přímou tíhu odvetných operací a konfidentských sítí; poválečné knihy o partyzánské brigádě jejich roli často zastínily či nekriticky přikrášlily.",
+      "epilogueGeneral": true
     }
   ],
   "rounds": [
@@ -92,17 +107,17 @@
       "choices": [
         {
           "id": "A",
-          "text": "Sjednotit buňku pod vojenské velení a ÚVOD, naplno šířit V boj a potvrdit přímou linku na Londýn. (Spojení +2, Morálka +1, Utajení −2)",
+          "text": "Sjednotit buňku pod vojenské velení a ÚVOD, naplno šířit V boj a potvrdit přímou linku na Londýn.",
           "effects": "Spojení +2, Morálka +1, Utajení −2"
         },
         {
           "id": "B",
-          "text": "Šířit časopis dál, ale nechat civilní a vojenskou část oddělené — bez přímého napojení na centrální štáb. (Utajení +1, Morálka +1, Spojení −1)",
+          "text": "Šířit časopis dál, ale nechat civilní a vojenskou část oddělené — bez přímého napojení na centrální štáb.",
           "effects": "Utajení +1, Morálka +1, Spojení −1"
         },
         {
           "id": "C",
-          "text": "Rozšiřování tisku dočasně zastavit, stáhnout se do bezpečného úkrytu a počkat, jak se válka vyvine. (Utajení +2, Bezpečí +1, Morálka −2, Spojení −1)",
+          "text": "Rozšiřování tisku dočasně zastavit, stáhnout se do bezpečného úkrytu a počkat, jak se válka vyvine.",
           "effects": "Utajení +2, Bezpečí +1, Morálka −2, Spojení −1"
         }
       ],
@@ -144,17 +159,17 @@
       "choices": [
         {
           "id": "A",
-          "text": "Riskovat úkryt, převzít materiály od agenta A-54 a pomoci Morávkovi obnovit vysílání do Londýna. (Spojení +2, Morálka +1, Utajení −2, Bezpečí −1)",
+          "text": "Riskovat úkryt, převzít materiály od agenta A-54 a pomoci Morávkovi obnovit vysílání do Londýna.",
           "effects": "Spojení +2, Morálka +1, Utajení −2, Bezpečí −1"
         },
         {
           "id": "B",
-          "text": "Zdvojit trasu a poslat kopie vojenských zpráv také přes tajnou spojku směrem na Východ. (Spojení +1, Utajení −2, Morálka −1)",
+          "text": "Zdvojit trasu a poslat kopie vojenských zpráv také přes tajnou spojku směrem na Východ.",
           "effects": "Spojení +1, Utajení −2, Morálka −1"
         },
         {
           "id": "C",
-          "text": "Přerušit kontakt s pronásledovanou skupinou, schovat dokumenty a radistu a nechat buňku přežít vlnu zatýkání. (Utajení +2, Bezpečí +1, Spojení −2, Morálka −1)",
+          "text": "Přerušit kontakt s pronásledovanou skupinou, schovat dokumenty a radistu a nechat buňku přežít vlnu zatýkání.",
           "effects": "Utajení +2, Bezpečí +1, Spojení −2, Morálka −1"
         }
       ],
@@ -196,17 +211,17 @@
       "choices": [
         {
           "id": "A",
-          "text": "Přijmout hledaného i s vysílačkou navzdory hrozbě kolektivního trestu. (Morálka +2, Spojení +1, Utajení −2, Bezpečí −3)",
+          "text": "Přijmout hledaného i s vysílačkou navzdory hrozbě kolektivního trestu.",
           "effects": "Morálka +2, Spojení +1, Utajení −2, Bezpečí −3"
         },
         {
           "id": "B",
-          "text": "Vysílačku oddělit a schovat zvlášť, sehnat falešné doklady a dostat hledanou osobu bezpečně mimo město. (Utajení +1, Bezpečí +1, Spojení −1)",
+          "text": "Vysílačku oddělit a schovat zvlášť, sehnat falešné doklady a dostat hledanou osobu bezpečně mimo město.",
           "effects": "Utajení +1, Bezpečí +1, Spojení −1"
         },
         {
           "id": "C",
-          "text": "Žádost odmítnout kvůli bezpečí civilistů, sousedů a vlastních rodin. (Bezpečí +2, Utajení +1, Morálka −3)",
+          "text": "Žádost odmítnout kvůli bezpečí civilistů, sousedů a vlastních rodin.",
           "effects": "Bezpečí +2, Utajení +1, Morálka −3"
         }
       ],
@@ -248,17 +263,17 @@
       "choices": [
         {
           "id": "A",
-          "text": "Poslat údaje o výrobě i seznam lidí výhradně do Londýna přes síť Rady tří. (Spojení +1, Utajení +1, Morálka −1)",
+          "text": "Poslat údaje o výrobě i seznam lidí výhradně do Londýna přes síť Rady tří.",
           "effects": "Spojení +1, Utajení +1, Morálka −1"
         },
         {
           "id": "B",
-          "text": "Předat materiály partyzánskému a levicovému centru napojenému na Moskvu. (Spojení +1, Morálka −1)",
+          "text": "Předat materiály partyzánskému a levicovému centru napojenému na Moskvu.",
           "effects": "Spojení +1, Morálka −1"
         },
         {
           "id": "C",
-          "text": "Rozdělit dokumenty mezi oba proudy — i za cenu rizika prozrazení a podezření ze zrady na obou stranách. (Utajení −2, Morálka −1, Spojení +2)",
+          "text": "Rozdělit dokumenty mezi oba proudy — i za cenu rizika prozrazení a podezření ze zrady na obou stranách.",
           "effects": "Utajení −2, Morálka −1, Spojení +2"
         }
       ],
@@ -300,17 +315,17 @@
       "choices": [
         {
           "id": "A",
-          "text": "Otevřít celou přechodovou trasu — provádět dobrovolníky na východ a zároveň přijímat ustupující a raněné partyzány. (Morálka +2, Spojení +1, Utajení −2, Bezpečí −2)",
+          "text": "Otevřít celou přechodovou trasu — provádět dobrovolníky na východ a zároveň přijímat ustupující a raněné partyzány.",
           "effects": "Morálka +2, Spojení +1, Utajení −2, Bezpečí −2"
         },
         {
           "id": "B",
-          "text": "Pomáhat jen tiše — dodat léky, potraviny a dočasný lesní úkryt, ale neprozrazovat vlastní síť ani hlavní stezky. (Bezpečí +1, Utajení +1, Spojení −1)",
+          "text": "Pomáhat jen tiše — dodat léky, potraviny a dočasný lesní úkryt, ale neprozrazovat vlastní síť ani hlavní stezky.",
           "effects": "Bezpečí +1, Utajení +1, Spojení −1"
         },
         {
           "id": "C",
-          "text": "Šetřit zbraně, munici i lidi výhradně pro vlastní chystané povstání doma v protektorátu. (Utajení +2, Bezpečí +1, Morálka −2)",
+          "text": "Šetřit zbraně, munici i lidi výhradně pro vlastní chystané povstání doma v protektorátu.",
           "effects": "Utajení +2, Bezpečí +1, Morálka −2"
         }
       ],
@@ -352,17 +367,17 @@
       "choices": [
         {
           "id": "A",
-          "text": "Odevzdat archiv a šifry vojenskému velitelství Bartoš a nekomunistické části ČNR (orgánu řídícího povstání). (Spojení +1, Morálka +1, Bezpečí −1)",
+          "text": "Odevzdat archiv a šifry vojenskému velitelství Bartoš a nekomunistické části ČNR (orgánu řídícího povstání).",
           "effects": "Spojení +1, Morálka +1, Bezpečí −1"
         },
         {
           "id": "B",
-          "text": "Předat všechny materiály místnímu národnímu výboru pod převahou KSČ, aby rychle zajistil pořádek. (Spojení +1, Bezpečí −2, Morálka −1)",
+          "text": "Předat všechny materiály místnímu národnímu výboru pod převahou KSČ, aby rychle zajistil pořádek.",
           "effects": "Spojení +1, Bezpečí −2, Morálka −1"
         },
         {
           "id": "C",
-          "text": "Archiv nenávratně spálit a jména spolupracovníků vymazat — i když pak zásluhy řady lidí nemusí být nikdy oficiálně uznány. (Utajení +2, Bezpečí +2, Spojení −2)",
+          "text": "Archiv nenávratně spálit a jména spolupracovníků vymazat — i když pak zásluhy řady lidí nemusí být nikdy oficiálně uznány.",
           "effects": "Utajení +2, Bezpečí +2, Spojení −2"
         }
       ],
@@ -466,10 +481,6 @@
     }
   ],
   "generalRules": {
-    "labels": [
-      "Dohodnuté rozhodnutí s ostatními členy",
-      "Vlastní rozhodnutí proti dohodnutému cíli."
-    ],
     "transitionText": "V létě 1942 dopadl na domácí odboj nejtvrdší úder. První vlna odbojářů se obětovala: Josef Mašín, Irena Bernášková i Josef Jedlička byli zatčeni a popraveni. Teď na displeji přebíráte jejich pokračovatele ze 4.–6. kola — jen Josef Grňa pokračuje v ilegalitě dál."
   }
 }

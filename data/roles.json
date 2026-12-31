@@ -1,0 +1,141 @@
+{
+  "roles": [
+    {
+      "id": 1,
+      "title": "Vojensko-sabotážní křídlo (západní linie)",
+      "first": {
+        "label": "pplk. Josef Mašín st. (1896–1942)",
+        "publicInfo": "Bývalý ruský legionář a velitel dělostřelců, který odmítl kapitulaci v březnu 1939. V rámci Obrany národa a trojice zvané Tři králové shání zbraně, vyrábí sabotážní nálože a drží vlastní vysílačku Sparta II.",
+        "secretInfo": "Dáváš přednost tvrdé akci před vyčkáváním.",
+        "fateAfterRound3": "Zatčen 13. května 1941 v pražských Nuslích, když střelbou kryl ústup druhů; popraven 30. června 1942 na Kobyliské střelnici."
+      },
+      "second": {
+        "label": "kpt. gšt. Josef Robotka (1906–1952)",
+        "publicInfo": "Důstojník generálního štábu a organizační opora Rady tří, který na podzim 1944 přebírá po těžkých ztrátách vojenské vedení sítě.",
+        "secretInfo": "Spojuješ konspiraci s přípravou povstání a nedůvěřuješ sovětskému zřízení."
+      },
+      "sourceNote": ""
+    },
+    {
+      "id": 2,
+      "title": "Civilně-tisková autonomie (občanská linie)",
+      "first": {
+        "label": "Irena „Inka“ Bernášková, krycí jméno Američanka (1904–1942)",
+        "publicInfo": "Dcera grafika Vojtěcha Preissiga. Po zatčení zakladatelů časopisu V boj vede civilní spořilovskou větev a převádí ohrožené lidi na Slovensko.",
+        "secretInfo": "Odmítáš plně se podřídit vojenskému velení — věříš, že oddělené redakce lépe přežijí zátah gestapa.",
+        "fateAfterRound3": "Zatčena 21. září 1940 s falešnými doklady, 5. března 1942 jako první Češka odsouzena berlínským lidovým soudem k smrti a 26. srpna 1942 popravena gilotinou v Plötzensee."
+      },
+      "second": {
+        "label": "Civilní tisková a zpravodajská spojka (archetyp inspirovaný ženami v síti R3 a Zpravodajské brigády)",
+        "publicInfo": "Navazuješ na civilní tradici ilegálního tisku a předáváš zprávy, potravinové lístky i seznamy lidí pro budoucí národní výbory.",
+        "secretInfo": "Hlídáš hlavně to, aby civilní pomoc nesloužila mocenskému boji po válce."
+      },
+      "sourceNote": ""
+    },
+    {
+      "id": 3,
+      "title": "Právnicko-politický „most“ (středová nekomunistická linie — hraje všech 6 kol)",
+      "first": {
+        "label": "JUDr. Josef Grňa, krycí jméno Jan Gabriel (1897–1967)",
+        "publicInfo": "Právník a profesor brněnské techniky z moravského vedení Petičního výboru Věrni zůstaneme (PVVZ), od října 1941 v trvalé ilegalitě pod falešnou občanskou legitimací. V roce 1944 spoluzakládáš Radu tří.",
+        "secretInfo": "Snažíš se propojit vojenský odboj, civilisty i zahraniční spojence bez ztráty kontroly nad vlastním regionem.",
+        "fateAfterRound3": ""
+      },
+      "second": {
+        "label": "",
+        "publicInfo": "",
+        "secretInfo": ""
+      },
+      "sourceNote": ""
+    },
+    {
+      "id": 4,
+      "title": "Východní zpravodajská linie (proměnlivá strategie 1939 → 1941 → 1944)",
+      "first": {
+        "label": "mjr. RNDr. Josef Jedlička (1897–1942)",
+        "publicInfo": "Legionář, meteorolog a zkušený zpravodajec blízký Třem králům i Obraně národa. Vedeš zpravodajskou skupinu Julek.",
+        "secretInfo": "Zajišťuješ paralelní předávání vojenských zpráv směrem na SSSR — od června 1941 už přímo jako klíčový rezident sovětské rozvědky GRU v protektorátu se dvěma vysílačkami.",
+        "fateAfterRound3": "Zatčen gestapem 8. října 1941 (některé zdroje uvádějí 9. října), následovala vlna zatýkání v jeho síti; popraven 30. června 1942 na Kobyliské střelnici spolu s plk. Josefem Churavým."
+      },
+      "second": {
+        "label": "kpt. gšt. Karel Veselý-Štainer, krycí jména Karel / Richard (1906–1993)",
+        "publicInfo": "Odvážný, ale prchlivý levicový důstojník a člen KSČ, který na podzim 1944 přebírá funkci vojenského zmocněnce Rady tří pro Čechy.",
+        "secretInfo": "Zklamání z nedostatku zbraní ze Západu tě přibližuje domácí levici a Moskvě; prosazuješ rozhodnou akci a rychlé převzetí moci."
+      },
+      "sourceNote": ""
+    },
+    {
+      "id": 5,
+      "title": "Místní civilista na hranici (volitelná role pro 5člennou buňku)",
+      "first": {
+        "label": "Železničář a místní kolportér (archetyp)",
+        "publicInfo": "Bez tebe by se ilegální V boj nedostal z Prahy do krajů ani přes hranice. Nejsi politik ani profesionální agent.",
+        "secretInfo": "Chceš, aby okupanti padli, ale především hlídáš vlastní vesnici, depo a rodinu před udavači.",
+        "fateAfterRound3": ""
+      },
+      "second": {
+        "label": "hajný Jan Křenovský (Čeladná, Valašsko)",
+        "publicInfo": "Znáš každou stezku v beskydských lesích. Pomáháš partyzánskému oddílu Jana Žižky při přechodu ze Slovenska na Moravu a ukrýváš raněného velitele Dajana Bajanoviče Murzina.",
+        "secretInfo": "Vidíš však odboj střízlivě — víš, že chyby a neopatrnost partyzánů odnesou místní lidé."
+      },
+      "sourceNote": "Odkaz na jeho střízlivé paměti uložené v Moravském zemském muzeu (kontrast proti poválečné propagandě)."
+    }
+  ],
+  "targets": [
+    {
+      "role": 1,
+      "choices": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "role": 2,
+      "choices": [
+        "B",
+        "C",
+        "B",
+        "C",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "role": 3,
+      "choices": [
+        "B",
+        "C",
+        "B",
+        "C",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "role": 4,
+      "choices": [
+        "C",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "role": 5,
+      "choices": [
+        "B",
+        "C",
+        "C",
+        "C",
+        "B",
+        "C"
+      ]
+    }
+  ]
+}

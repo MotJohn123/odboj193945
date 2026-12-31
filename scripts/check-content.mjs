@@ -2,31 +2,51 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const source = await readFile(resolve(root, "navrh_hry.md"), "utf8");
-const content = JSON.parse(await readFile(resolve(root, "supabase/functions/_shared/content.json"), "utf8"));
-const publicContent = JSON.parse(await readFile(resolve(root, "public/game-content.json"), "utf8"));
+const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
+const [roleData, rounds, epilogueData, generalRules, content, publicContent] = await Promise.all([
+  readJson("data/roles.json"),
+  readJson("data/rounds.json"),
+  readJson("data/epilogues.json"),
+  readJson("data/game-text.json"),
+  readJson("supabase/functions/_shared/content.json"),
+  readJson("public/game-content.json"),
+]);
 const migration = await readFile(resolve(root, "supabase/migrations/202612300001_game.sql"), "utf8");
-const texts = [];
 
-for (const role of content.roles) {
-  texts.push(role.title, role.first.label, role.first.card, role.first.fateAfterRound3,
-    role.second.label, role.second.card, role.sourceNote, role.epilog);
-}
-for (const round of content.rounds) {
-  texts.push(round.title, round.publicSituation, round.commentary);
-  for (const instruction of Object.values(round.secretInstructions)) texts.push(instruction);
-  for (const choice of round.choices) texts.push(choice.text, choice.effects);
-  for (const roleFeedback of Object.values(round.feedback)) {
-    texts.push(...Object.values(roleFeedback));
-  }
-}
-for (const ending of content.endings) texts.push(ending.score, ending.title, ending.text);
-texts.push(...content.generalRules.labels, content.generalRules.transitionText);
-
-const missing = texts.filter((text) => text && !source.includes(text));
-const publicKeys = Object.keys(publicContent);
-const leakedSections = ["secretInstructions", "feedback", "targets", "roles", "endings"]
-  .filter((key) => publicKeys.includes(key));
+const expectedContent = {
+  source: "data/",
+  roles: roleData.roles.map((role) => {
+    const ending = epilogueData.roles.find((entry) => entry.id === role.id);
+    return { ...role, epilog: ending.text, epilogueGeneral: ending.general };
+  }),
+  rounds,
+  targets: roleData.targets,
+  endings: epilogueData.endings,
+  generalRules,
+};
+const expectedPublicContent = {
+  rounds: rounds.map(({ number, title, publicSituation, choices, commentary }) => ({
+    number,
+    title,
+    publicSituation,
+    choices: choices.map((choice) => {
+      const effectSuffix = ` (${choice.effects})`;
+      return {
+        id: choice.id,
+        text: choice.text.endsWith(effectSuffix)
+          ? choice.text.slice(0, -effectSuffix.length).trim()
+          : choice.text,
+      };
+    }),
+    commentary,
+  })),
+};
+const publicHasEffects = publicContent.rounds.some((round) =>
+  round.choices.some((choice) => "effects" in choice));
+const effectTextLeaked = content.rounds.some((round) =>
+  round.choices.some((choice) => publicContent.rounds
+    .find((publicRound) => publicRound.number === round.number)?.choices
+    .some((publicChoice) => publicChoice.text.includes(choice.effects))));
 const targetRows = [...migration.matchAll(/\((\d+),(\d+),'([ABC])'\)/g)]
   .map((match) => `${match[1]}:${match[2]}:${match[3]}`).sort();
 const expectedTargets = content.targets.flatMap((role) => role.choices.map((choice, index) =>
@@ -40,16 +60,25 @@ for (const [, roundNumber, choicesBlock] of effectBlock.matchAll(/when (\d+) the
 }
 const effectsMatch = content.rounds.every((round) => round.choices.every((choice) =>
   sqlEffects.get(`${round.number}:${choice.id}`) === choice.effects));
+const contentMatchesSources = JSON.stringify(content) === JSON.stringify(expectedContent);
+const publicMatchesSources = JSON.stringify(publicContent) === JSON.stringify(expectedPublicContent);
+const roleCardsComplete = content.roles.every((role) =>
+  role.first.publicInfo && role.first.secretInfo && role.second
+  && (role.second.publicInfo === "" || role.second.secretInfo));
 
-if (missing.length || leakedSections.length || targetRows.join("|") !== expectedTargets.join("|") || !effectsMatch) {
+if (!contentMatchesSources || !publicMatchesSources || publicHasEffects || effectTextLeaked || !roleCardsComplete
+  || targetRows.join("|") !== expectedTargets.join("|") || !effectsMatch) {
   console.error("Kontrola obsahu selhala.");
-  for (const text of missing) console.error(`Text není doslovně ve zdroji: ${text}`);
-  for (const key of leakedSections) console.error(`Soukromá sekce uniká do veřejného JSON: ${key}`);
+  if (!contentMatchesSources) console.error("Soukromý herní obsah neodpovídá zdrojovým JSON souborům.");
+  if (!publicMatchesSources) console.error("Veřejný herní obsah neodpovídá zdrojovým JSON souborům.");
+  if (publicHasEffects) console.error("Změny ukazatelů unikají do veřejného JSON.");
+  if (effectTextLeaked) console.error("Text změny ukazatele je součástí veřejného textu volby.");
+  if (!roleCardsComplete) console.error("Role musí mít veřejné informace a oddělené soukromé pokyny.");
   if (targetRows.join("|") !== expectedTargets.join("|")) console.error("Cíle rolí v SQL neodpovídají zdrojové tabulce.");
   if (!effectsMatch) console.error("Změny ukazatelů v SQL neodpovídají volbám ve zdroji.");
   process.exitCode = 1;
 } else {
-  console.log(`OK — ${texts.filter(Boolean).length} textových položek odpovídá doslovně zdroji.`);
-  console.log("OK — cíle osobních linií a všechny změny ukazatelů odpovídají zdrojové tabulce a volbám.");
-  console.log("OK — veřejný JSON neobsahuje role, tajné pokyny, osobní zpětnou vazbu ani cílové volby.");
+  console.log("OK — generované JSON soubory odpovídají editovatelným zdrojům v data/.");
+  console.log("OK — soukromé role, zpětná vazba, cíle a změny ukazatelů nejsou ve veřejném JSON.");
+  console.log("OK — cíle osobních linií a všechny změny ukazatelů odpovídají SQL.");
 }

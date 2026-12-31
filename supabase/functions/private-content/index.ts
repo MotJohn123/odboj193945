@@ -38,8 +38,8 @@ Deno.serve(async (request) => {
 
   const generation = playerState.round_number >= 4 && role.second.label ? role.second : role.first;
   const ownSecret = playerState.round_number > 0 ? round.secretInstructions[String(role.id)] : "";
-  const personalFeedback = playerState.phase === "result" && playerState.vote_choice
-    ? round.feedback[String(role.id)]?.[playerState.vote_choice] ?? round.feedback[String(role.id)]?.other ?? ""
+  const personalFeedback = playerState.phase === "result"
+    ? round.feedback[String(role.id)]?.[playerState.winning_choice] ?? round.feedback[String(role.id)]?.other ?? ""
     : "";
   const targetEnding = content.endings.find((ending) => {
     const [min, max] = ending.score.match(/\d+/g)!.map(Number);
@@ -51,7 +51,8 @@ Deno.serve(async (request) => {
       id: role.id,
       title: role.title,
       label: generation.label,
-      card: generation.card,
+      card: generation.publicInfo,
+      secretInfo: generation.secretInfo,
       firstLabel: role.first.label,
       secondLabel: role.second.label || null,
       sourceNote: role.sourceNote,
@@ -65,14 +66,15 @@ Deno.serve(async (request) => {
       ? {
           fate: role.first.fateAfterRound3,
           nextLabel: role.second.label || role.first.label,
-          nextCard: role.second.card || role.first.card,
+          nextCard: role.second.publicInfo || role.first.publicInfo,
+          nextSecretInfo: role.second.secretInfo || role.first.secretInfo,
           sharedText: content.generalRules.transitionText,
         }
       : null,
     epilogue: ["epilogue", "closing", "done"].includes(playerState.phase)
       ? {
           text: role.epilog,
-          general: role.id === 2 || role.id === 5,
+          general: role.epilogueGeneral,
           label: targetEnding?.title ?? "",
           endingText: targetEnding?.text ?? "",
         }

@@ -136,6 +136,7 @@ export interface GameState {
     id: string;
     label: string;
     metrics: Record<string, number>;
+    score_points: number;
     agreed_choice: string | null;
     current_result: {
       counts: Record<"A" | "B" | "C", number>;
@@ -154,7 +155,7 @@ export interface GameState {
     metrics: Record<string, number>;
     notice: string;
   }>;
-  myVote: { choice: "A" | "B" | "C"; reason_label: string; reflection: string } | null;
+  myVote: { choice: "A" | "B" | "C"; reflection: string } | null;
   hasVoted: boolean;
 }
 

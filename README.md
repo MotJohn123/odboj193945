@@ -71,7 +71,7 @@ Vercel konfigurace přepisuje `/admin` na aplikaci a zároveň ponechává `/api
 5. Učitel vidí připojení, kdo v daném kole ještě nehlasoval, anonymní výsledky buněk, ukazatele a anonymní věty z 3. kola. Pro každou buňku lze zadat ústní otázku.
 6. Po uplynutí jedné hodiny se zpřístupní tlačítko pro smazání celé místnosti včetně hlasů, anonymních hráčských záznamů a souhrnů.
 
-Při zakládání místnosti může učitel nastavit délku startu, každé fáze 1. kola, společných fází 2.–6. kola i závěrečných částí. Hodnoty se zadávají v minutách po půl minutě (0,5–60 minut); server je uloží k místnosti a podle nich řídí čas. Výchozí hodnoty stále odpovídají 45minutové hodině. Zkušební režim zkrátí nastavené časy na 3 % (nejméně 2 sekundy) a po volbě čtyř či pěti simulovaných hráčů předvyplní jejich anonymní hlasy. Se čtyřmi hráči je první výsledek remíza; v dalších kolech simulovaný hráč nehlasuje. Testovací místnost nepoužívejte pro výuku.
+Při zakládání místnosti může učitel nastavit délku startu a každé herní fáze. Hodnoty se zadávají v minutách po půl minutě (0,5–60 minut); server je uloží k místnosti a podle nich řídí čas. Výchozí herní fáze trvají dohromady 38 minut; po posledním kole se epilog a bodový souhrn zobrazí bez časovače. Zkušební režim zkrátí nastavené časy na 3 % (nejméně 2 sekundy) a po volbě čtyř či pěti simulovaných hráčů předvyplní jejich anonymní hlasy. Se čtyřmi hráči je první výsledek remíza; v dalších kolech simulovaný hráč nehlasuje. Testovací místnost nepoužívejte pro výuku.
 
 Po úpravě serverových souborů znovu nasaďte Edge Function, aby se uplatnila CORS oprava:
 
@@ -86,9 +86,20 @@ npx supabase functions deploy private-content --project-ref VAS_PROJECT_REF
 - Ostatní učitelské akce vyžadují náhodný tajný klíč místnosti. Soukromé role, hlasy a osobní zpětná vazba nejsou součástí veřejného herního souboru.
 - Heslo uvedené pro učitelský vstup je sdílené heslo, nikoli osobní účet; změňte ho ve Vercel proměnné `ADMIN_PASSWORD`, pokud se rozšíří mimo učitele. Vercel proměnné nastavte jako tajné a přístup do projektu omezte na důvěryhodné správce.
 
-## Obsah a zdrojové nejasnosti
+## Herní texty a skórování
 
-`navrh_hry.md` je zdrojový text. Po jeho úpravě spusťte `npm run content:build`; přegenerují se oba JSON soubory. Návrh neuvádí individuální životopis druhogenerační civilní spojky ani prvogeneračního železničáře-archetypu. Jejich závěrečné texty se proto zobrazují přesně jako obecné epilogy ze zdroje, s označením, že nejde o individuální životopis. Aplikace nepřidává dobové obrázky ani artefakty; každé kolo má prázdné označené místo, které může učitel doplnit.
+Upravitelné texty jsou v samostatných JSON souborech ve složce `data/`:
+
+- `rounds.json` — situace, volby, tajné pokyny, komentáře a soukromá zpětná vazba pro každé kolo.
+- `roles.json` — informace ke čtení buňce, tajné informace role a cíle osobních linií.
+- `epilogues.json` — osudy rolí a závěrečné texty.
+- `game-text.json` — společný text přechodu mezi generacemi.
+
+Po úpravě spusťte `npm run content:build`; aplikace vygeneruje veřejný herní obsah a soukromý obsah pro server. Veřejný soubor záměrně neobsahuje tajné pokyny, osobní cíle ani změny ukazatelů. Strukturu zachovejte jako platný JSON. Soubor `navrh_hry.md` zůstává historickým návrhem; pro změnu textů ve hře upravujte soubory v `data/`.
+
+Na začátku každého kola získá buňka společné body za aktuální ukazatele: 6–8 přidá 1 bod, 9–10 přidá 2, hodnoty 1–3 odečtou 1 a nula odečte 2. Osobní bod role se přidá pouze tehdy, když její cílová volba zvítězí hlasováním buňky; při remíze nezíská bod nikdo. Po šestém kole se bez časovaného epilogu zobrazí závěrečný souhrn, společné body i osobní skóre role.
+
+Návrh neuvádí individuální životopis druhogenerační civilní spojky ani prvogeneračního železničáře-archetypu. Jejich závěrečné texty se proto zobrazují jako obecné epilogy s označením, že nejde o individuální životopis. Aplikace nepřidává dobové obrázky ani artefakty; každé kolo má prázdné označené místo, které může učitel doplnit.
 
 ## Kontrola
 
@@ -98,4 +109,4 @@ npm run build
 npm run test:security
 ```
 
-Testy ověřují buňky se 4 a 5 hráči, remízu, nezapočtený chybějící hlas, vlastní tajný hlas pro osobní bod, štítky a limit 80 znaků, ukazatele 0–10 a ochranné hranice soukromého obsahu. `test:security` kontroluje kódová pravidla a migrační politiky; úplné ověření izolace v běžícím projektu vyžaduje nasazený Supabase projekt a dva samostatné anonymní testovací účty.
+Testy ověřují buňky se 4 a 5 hráči, remízu, nezapočtený chybějící hlas, bodování ukazatelů, cíle rolí, ukazatele 0–10 a ochranné hranice soukromého obsahu. `test:security` kontroluje kódová pravidla a migrační politiky; úplné ověření izolace v běžícím projektu vyžaduje nasazený Supabase projekt a dva samostatné anonymní testovací účty.

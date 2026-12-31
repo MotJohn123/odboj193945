@@ -1,0 +1,314 @@
+[
+  {
+    "number": 1,
+    "title": "Vznik sítě ve stínu paktu (1939–1940 · 5 min)",
+    "publicSituation": "Je jaro 1939 a v protektorátu začal vycházet tajný protinacistický časopis V boj. Jenže v listopadu udavači nasazení gestapem prozradili jeho zakladatele a redakce se kvůli bezpečnosti rozdělila na dvě větve: civilní a vojenskou.\r\nNa začátku roku 1940 vzniká ÚVOD — tajné ústředí, které má sjednotit nekomunistický domácí odboj a udržovat spojení s exilovou vládou v Londýně. Teď rozhoduje vaše buňka: jak se do šíření časopisu a nové sítě zapojíte?",
+    "secretInstructions": {
+      "1": "Prosaď, aby tisk spadal pod vojenské velení a měl přímé napojení na Londýn. Jen jednotný postup má sílu.",
+      "2": "Braň nezávislost civilní redakce. Když jsou buňky oddělené a jedna padne, ostatní přežijí.",
+      "3": "Zkus najít rozumnou střední cestu, která lidi udrží v kontaktu, ale nevystaví je zbytečnému zatčení.",
+      "4": "Po paktu SSSR s Německem (srpen 1939) vedení KSČ označuje válku za spor velmocí a radí nevsázet na Londýn. Šetři síly a vyčkávej.",
+      "5": "Chceš časopis vozit dál na venkov, ale nesmíš prozradit jména svých kolegů na dráze."
+    },
+    "choices": [
+      {
+        "id": "A",
+        "text": "Sjednotit buňku pod vojenské velení a ÚVOD, naplno šířit V boj a potvrdit přímou linku na Londýn.",
+        "effects": "Spojení +2, Morálka +1, Utajení −2"
+      },
+      {
+        "id": "B",
+        "text": "Šířit časopis dál, ale nechat civilní a vojenskou část oddělené — bez přímého napojení na centrální štáb.",
+        "effects": "Utajení +1, Morálka +1, Spojení −1"
+      },
+      {
+        "id": "C",
+        "text": "Rozšiřování tisku dočasně zastavit, stáhnout se do bezpečného úkrytu a počkat, jak se válka vyvine.",
+        "effects": "Utajení +2, Bezpečí +1, Morálka −2, Spojení −1"
+      }
+    ],
+    "commentary": "Časopis V boj skutečně přežil díky tomu, že vycházel nadvakrát — jako civilní řada na Spořilově a vojenská v Holešovicích. Komunistický odboj zůstal mimo ÚVOD a až do léta 1941 se musel vyrovnávat s dopady paktu mezi Stalinem a Hitlerem.",
+    "feedback": {
+      "1": {
+        "A": "„Z Londýna dorazila stručná pochvala. Kdyby se každá skupinka řídila jen podle sebe, nikdy nevznikne skutečná armáda v podzemí.“",
+        "other": "„Štáb je zklamaný. Tisk bez jednotného velení nepříteli ublíží jen málo — zkus příště tlačit ostatní k ráznějšímu kroku.“"
+      },
+      "2": {
+        "B": "„Tvůj instinkt obstál. V reálném životě gestapo chytlo jednu větev redakce, ale právě oddělené skupiny udržely V boj při životě o měsíce déle.“",
+        "other": "„Riskuješ příliš. Jediný chycený kurýr nebo centralizovaný seznam může smést celou vaši redakci najednou — příště si chraň odstup.“"
+      },
+      "3": {
+        "B": "„Rozvážná práce. Právník ví, že i v ilegalitě drží síť pohromadě pravidla a omezení škod, ne slepé nadšení.“",
+        "other": "„Buňka sklouzla do krajnosti. Buď se vystavujete zbytečnému zátahu, nebo ztrácíte kontakt s realitou — příště hledej vyváženou dohodu.“"
+      },
+      "4": {
+        "C": "„Spojka ti šeptem potvrdila: postupuješ přesně podle pokynů z Moskvy. Síly je nutné šetřit, válka Západu proti Německu teď není náš boj.“",
+        "other": "„Nadřízený s tvým postupem nesouhlasí. Podporovat síť řízenou z Londýna teď ohrožuje naše lidi — drž se raději opatrného vyčkávání.“"
+      },
+      "5": {
+        "B": "„Balíky s časopisem odjely ranním vlakem bez jediného jména na seznamu. Tvoji chlapi v depu jsou v klidu a síť pořád dýchá.“",
+        "other": "„Takhle si koleduješ o malér na stanici — buď jsi vystavil depa gestapu, nebo lidé kolem ztratili pocit, že má odpor vůbec smysl. Příště drž bezpečný prostředek.“"
+      }
+    }
+  },
+  {
+    "number": 2,
+    "title": "Tři králové a první zátahy (1940 – jaro 1941 · 6 min)",
+    "publicSituation": "Odboj přitvrzuje. Legendární trojice důstojníků Tři králové (Josef Balabán, Josef Mašín a Václav Morávek) s radistou Františkem Peltánem posílá tajné zprávy a chystá sabotáže — třeba výbušniny maskované jako obyčejné uhelné brikety nebo pumové útoky přímo v Berlíně.\r\nNa jaře 1941 ale gestapo udeří a zatkne Balabána i Mašína. Poslední z nich, Morávek, uniká a zoufale hledá úkryt i cestu, jak odeslat mimořádně cenné informace od tajného dvojitého agenta A-54 (důstojníka německé vojenské rozvědky, který tajně spolupracuje s Čechoslováky).",
+    "secretInstructions": {
+      "1": "Každá zpráva od agenta A-54 může změnit vývoj války. Prosaď udržení spojení s Londýnem za každou cenu.",
+      "2": "Vysílačky přitahují zaměřovací vozy gestapa jako magnet. Bez opatrnosti spálíte celou civilní síť.",
+      "3": "Zátahy na jaře 1941 jsou zdrcující. Pokud se necháte všichni pozatýkat teď, nebude mít kdo vést odboj příští rok.",
+      "4": "Máš kontakty na sovětskou rozvědku. Zkus prosadit, aby se kopie vojenských zpráv dostaly i směrem na Východ — třeba i bez vědomí Londýna.",
+      "5": "Po zatčení dvou velitelů může být kdokoliv z vašeho okolí sledován. Chraň místní síť před zradou a konfidenty."
+    },
+    "choices": [
+      {
+        "id": "A",
+        "text": "Riskovat úkryt, převzít materiály od agenta A-54 a pomoci Morávkovi obnovit vysílání do Londýna.",
+        "effects": "Spojení +2, Morálka +1, Utajení −2, Bezpečí −1"
+      },
+      {
+        "id": "B",
+        "text": "Zdvojit trasu a poslat kopie vojenských zpráv také přes tajnou spojku směrem na Východ.",
+        "effects": "Spojení +1, Utajení −2, Morálka −1"
+      },
+      {
+        "id": "C",
+        "text": "Přerušit kontakt s pronásledovanou skupinou, schovat dokumenty a radistu a nechat buňku přežít vlnu zatýkání.",
+        "effects": "Utajení +2, Bezpečí +1, Spojení −2, Morálka −1"
+      }
+    ],
+    "commentary": "Gestapo na jaře 1941 vysílačky i okruh Tří králů tvrdě zasáhlo. Václav Morávek se ale nevzdal — ještě v červnu 1941 prosil Londýn, zda by zajaté kamarády nešlo vyměnit za důležité německé zajatce.",
+    "feedback": {
+      "1": {
+        "A": "„Depeše prošla éterem. V Londýně teď vědí, že domácí armáda ani po těžké ztrátě nekapituluje — a informace zevnitř nepřítele jsou k nezaplacení.“",
+        "other": "„Slyšíš ticho na frekvenci? Když se ve chvíli krize odvrátíš od vlastních druhů, gestapo vyhrává dvakrát. Příště drž prapor pevněji.“"
+      },
+      "2": {
+        "C": "„Rozhodla jsi chladnokrevně, ale rozumně. Dvě vlny zatýkání v jedné sezóně by znamenaly konec — radista i tvoji lidé jsou zatím v bezpečí.“",
+        "other": "„Po ulici už znovu krouží německé vozy s anténami. Držet riskantní kontakt uprostřed zátahu se nevyplácí — mysli víc na přežití své větve.“"
+      },
+      "3": {
+        "C": "„Přežít znamená pokračovat. Právě tohle umění stáhnout se včas ti později umožní projít v ilegalitě až do května 1945.“",
+        "other": "„Byla to zbytečně hlasitá akce uprostřed nejhorších razií. Zachránit čest je důležité, ale mrtvá buňka už nikomu nepomůže.“"
+      },
+      "4": {
+        "B": "„Zpráva bezpečně dorazila i přes východní kanál. Historická zajímavost: část důstojníků kolem Tří králů i skupiny Julek skutečně předávala zpravodajská hlášení nejen Londýnu, ale i SSSR.“",
+        "other": "„Tvoje moskevská linka zůstala bez materiálu. Pokud chceš mít v další etapě vliv, nesmíš nechávat všechny informace jen u jedněch spojenců.“"
+      },
+      "5": {
+        "C": "„Žádná podezřelá návštěva u tvého domu, žádné hlášení na gestapu. Sousedé nic netuší a zítra se můžete vrátit ke své práci.“",
+        "other": "„Zanechal jsi po sobě příliš mnoho stop. Kdyby se gestapo začalo ptát na trati, odnesou to lidi, kteří o žádné špionáži ani nevěděli.“"
+      }
+    }
+  },
+  {
+    "number": 3,
+    "title": "Obrat o 180 stupňů a heydrichiáda (červen 1941 – červen 1942 · 6 min)",
+    "publicSituation": "Dne 22. června 1941 přepadlo Německo Sovětský svaz a celá válka se obrací naruby. Už v září ale přichází do Prahy nový zastupující říšský protektor Reinhard Heydrich, vyhlašuje stanné právo a v březnu 1942 umírá v boji i Václav Morávek.\r\nPo útoku parašutistů na Heydricha (27. května 1942) rozpoutají nacisté krutou odplatu: vypálí Lidice (10. června) a kvůli nalezené vysílačce také Ležáky (24. června). Právě v těchto dnech na vaše dveře zaklepe zoufalá spojka — prosí o úkryt pro hledaného muže i jeho radiostanici.",
+    "secretInstructions": {
+      "1": "Tenhle boj už není opatrná šachová partie, ale válka o přežití národa. Kdo teď odmítne pomoc, nechá vlastního člověka napospas popravě.",
+      "2": "Nikoho nesmíš jen tak poslat na smrt, ale nechat vysílačku v obydleném domě je pozvánka pro gestapo. Zkus lidi a techniku chytře oddělit.",
+      "3": "Právě teď vidíš, proč má každé rozhodnutí svou cenu. Najdi řešení, které zachrání člověka a zároveň minimalizuje šanci, že nacisté vypálí celou čtvrť.",
+      "4": "Všechny staré pokyny z let 1939–1940 padají! Hitler napadl SSSR. Nový rozkaz velí: spoj se s každým, kdo bojuje proti nacistům, a pomoz bez zaváhání.",
+      "5": "Všichni ještě máte před očima zprávu o Ležácích. Když u vás najdou vysílačku, neodneseš to jen ty, ale i tvoje rodina a sousedé."
+    },
+    "choices": [
+      {
+        "id": "A",
+        "text": "Přijmout hledaného i s vysílačkou navzdory hrozbě kolektivního trestu.",
+        "effects": "Morálka +2, Spojení +1, Utajení −2, Bezpečí −3"
+      },
+      {
+        "id": "B",
+        "text": "Vysílačku oddělit a schovat zvlášť, sehnat falešné doklady a dostat hledanou osobu bezpečně mimo město.",
+        "effects": "Utajení +1, Bezpečí +1, Spojení −1"
+      },
+      {
+        "id": "C",
+        "text": "Žádost odmítnout kvůli bezpečí civilistů, sousedů a vlastních rodin.",
+        "effects": "Bezpečí +2, Utajení +1, Morálka −3"
+      }
+    ],
+    "commentary": "V létě 1942 dopadl na domácí odboj nejtvrdší úder. První vlna odbojářů se obětovala: Josef Mašín, Irena Bernášková i Josef Jedlička byli zatčeni a popraveni. Teď na displeji přebíráte jejich pokračovatele ze 4.–6. kola — jen Josef Grňa pokračuje v ilegalitě dál.",
+    "feedback": {
+      "1": {
+        "A": "„Zůstal jsi věrný přísaze až do konce. Nešlo jen o radiostanici, ale o to, že okupant nesmí zlomit lidskou solidaritu — i za strašnou cenu.“",
+        "other": "„Rozum velí přežít, ale srdce vojáka se bouří. Pokud se bojovníci nemohou opřít ani o vlastní síť, kdo ještě zvedne hlavu?“"
+      },
+      "2": {
+        "B": "„Chytrá konspirace. Právě oddělení lidí od důkazů zachránilo během heydrichiády řadu rodin — člověk dostal šanci, aniž by se vysílačka stala rozsudkem smrti.“",
+        "other": "„Zvolila jsi buď příliš velké riziko pro celý dům, nebo příliš chladné odmítnutí. Na konci dne záleží na detailech — právě ty oddělují chybu od záchrany.“"
+      },
+      "3": {
+        "B": "„Právník v nejtěžší zkoušce nezpanikařil. Zachránil jsi člověka i část sítě bez zbytečného hazardu se životy nevinných sousedů.“",
+        "other": "„Krizová chvíle tě vychýlila z rovnováhy. Pamatuj, že válka neskončí zítra — budeš potřebovat jak důvěru lidí, tak chladnou hlavu.“"
+      },
+      "4": {
+        "A": "„Přesně takhle teď zní linie odporu. Po 22. červnu 1941 už není žádné ‚vyčkávání‘ — všichni, kdo jdou proti nacistům, jsou teď na stejné straně barikády.“",
+        "other": "„Stará nedůvěra z let 1939–1940 tě pořád brzdí. Okolnosti se ale úplně změnily — od teď se hraje na jedinou věc: vyhnat okupanty ze země.“"
+      },
+      "5": {
+        "C": "„Máš v hlavě křik z Ležáků a víš, že tohle rozhodnutí nikdo z kanceláří za tebe neudělá. Tvoje ulice dnes v noci zůstala v klidu.“",
+        "other": "„Tvoje statečnost je obdivuhodná, ale podívej se z okna na sousední domy. Kdyby gestapo zítra dorazilo, nebude se ptát, kdo o vysílačce věděl.“"
+      }
+    }
+  },
+  {
+    "number": 4,
+    "title": "Československo-sovětská smlouva (prosinec 1943 – léto 1944 · 6 min)",
+    "publicSituation": "Konec války už je v dohledu — a s ním se vrací otázka, kdo bude mít po osvobození v zemi největší slovo. Protože západní spojenci váhali s jasnou zárukou původních hranic, podepsal prezident Beneš v prosinci 1943 spojeneckou smlouvu se Sovětským svazem.\r\nDoma na Českomoravské vysočině vzniká nová silná odbojová organizace Rada tří (napojená na Londýn přes parašutisty z výsadků Calcium a Barium, ale v terénu spolupracující i se sovětskými partyzány). Vaše buňka právě získala přesné údaje o německé zbrojní výrobě i tajný seznam spolehlivých lidí pro poválečné úřady.",
+    "secretInstructions": {
+      "1": "Důvěra v Londýn a demokratický řád je pro tebe vším. Nedovol, aby seznam lidí pro poválečnou správu skončil jen v rukou komunistů.",
+      "2": "Nechceš, aby se obyčejné seznamy pomocníků staly předmětem politického handlu. Buňka by měla zůstat nezávislá a nedat všechno jedné straně.",
+      "3": "Právě jako spoluzakladatel Rady tří držíš rovnováhu mezi Londýnem a partyzány v horách. Nechceš ztratit kontrolu nad vlastním krajem.",
+      "4": "Rudá armáda se blíží z východu a Západ posílá zbraní málo. Předání zpráv levicovému a partyzánskému centru dá našim lidem rozhodující náskok.",
+      "5": "Znáš lesy i obyčejné chlapy v okolí. Nechceš být pěšákem v souboji velkých štábů, když se oba tábory vzájemně podezírají."
+    },
+    "choices": [
+      {
+        "id": "A",
+        "text": "Poslat údaje o výrobě i seznam lidí výhradně do Londýna přes síť Rady tří.",
+        "effects": "Spojení +1, Utajení +1, Morálka −1"
+      },
+      {
+        "id": "B",
+        "text": "Předat materiály partyzánskému a levicovému centru napojenému na Moskvu.",
+        "effects": "Spojení +1, Morálka −1"
+      },
+      {
+        "id": "C",
+        "text": "Rozdělit dokumenty mezi oba proudy — i za cenu rizika prozrazení a podezření ze zrady na obou stranách.",
+        "effects": "Utajení −2, Morálka −1, Spojení +2"
+      }
+    ],
+    "commentary": "V roce 1944 už nešlo jen o porážku nacistů. Na smlouvu z prosince 1943 navázala v květnu 1944 dohoda o pobytu sovětských vojsk a v zákulisí odboje se naplno rozeběhl tichý závod o moc v osvobozeném Československu.",
+    "feedback": {
+      "1": {
+        "A": "„Hlášení je v rukou štábu v Londýně. Udělal jsi všechno pro to, aby se poválečný stát vrátil k předválečné demokracii.“",
+        "other": "„Sovětský vliv sílí každým měsícem. Když předáš vlastní lidi a zásluhy druhé straně, oslabuješ naději na svobodný návrat republiky.“"
+      },
+      "2": {
+        "C": "„Nikomu jsi nedala do rukou úplný monopol. Žádná strana teď nemůže tvrdit, že celý odboj patřil jen jí.“",
+        "other": "„Odevzdala jsi práci civilních pomocníků jedinému politickému centru. Až válka skončí, můžou toho vítězové snadno zneužít.“"
+      },
+      "3": {
+        "C": "„Přesně takhle funguje politika mostů. Udržel jsi dialog s Londýnem i se sovětskými oddíly v terénu — i když ti za to ani jedna strana nepoděkuje.“",
+        "other": "„Vsadil jsi všechno na jednu kartu. V regionu to vyvolá hořkost a ztratíš schopnost mluvit za celou společnost.“"
+      },
+      "4": {
+        "B": "„Nové vedení ocenilo tvoji rozhodnost. Z východu přichází skutečná síla, která osvobodí zemi — a my jsme připraveni převzít iniciativu.“",
+        "other": "„Váháš ve chvíli, kdy se rozhoduje o budoucnosti. Londýnské kruhy nám nevěří — příště jednej bez zbytečného ohlížení.“"
+      },
+      "5": {
+        "C": "„V hospodách i na samotách mají lidi dost velkých proslovů. Rozdělit zprávy znamená nenadělat si zbytečné nepřátele mezi sousedy z obou stran.“",
+        "other": "„Zapletl jsi vlastní vesnici do sporu mezi dvěma tábory. Až válka skončí, ti druzí si to můžou dlouho pamatovat.“"
+      }
+    }
+  },
+  {
+    "number": 5,
+    "title": "Slovenské národní povstání (srpen–podzim 1944 · 6 min)",
+    "publicSituation": "Dne 29. srpna 1944 vypuká na Slovensku otevřené povstání proti nacistům — jenže pomoc ze Západu drhne a britská vláda koncem roku dokonce odvolá plánované dodávky zbraní.\r\nPřes moravsko-slovenskou hranici teď lidé proudí oběma směry: čeští dobrovolníci míří pomoci povstalcům a po potlačení povstání se naopak na Moravu stahují partyzáni (včetně velké brigády Jana Žižky). Okupanti ale na podzim chystají mohutnou protipartyzánskou zátahovou akci Tetřev — a do toho padají i klíčoví velitelé Rady tří.",
+    "secretInstructions": {
+      "1": "Podpora povstání zvyšuje prestiž a sílu našeho křídla v očích spojenců — i když to na hranicích tvrdě bolí.",
+      "2": "Ranění a uprchlíci potřebují jídlo a obvazy hned. Ale vyzradit celou tajnou trasu by znamenalo další masakr v obcích.",
+      "3": "Rada tří ztrácí zkušené velitele. Nesmíš vykrvácet na Slovensku — jaro 1945 rozhodne o povstání doma v českých zemích.",
+      "4": "Podporovat partyzánský boj a přechody ze Slovenska je teď hlavní úkol. Každý, kdo zůstává v zákrytu, oslabuje společnou frontu.",
+      "5": "Znáš každou stezku v Beskydech. Chceš pomoct jídlem a úkrytem v lese, ale vidíš, jak neopatrnost partyzánů přitahuje gestapo přímo na hlavy tvých sousedů."
+    },
+    "choices": [
+      {
+        "id": "A",
+        "text": "Otevřít celou přechodovou trasu — provádět dobrovolníky na východ a zároveň přijímat ustupující a raněné partyzány.",
+        "effects": "Morálka +2, Spojení +1, Utajení −2, Bezpečí −2"
+      },
+      {
+        "id": "B",
+        "text": "Pomáhat jen tiše — dodat léky, potraviny a dočasný lesní úkryt, ale neprozrazovat vlastní síť ani hlavní stezky.",
+        "effects": "Bezpečí +1, Utajení +1, Spojení −1"
+      },
+      {
+        "id": "C",
+        "text": "Šetřit zbraně, munici i lidi výhradně pro vlastní chystané povstání doma v protektorátu.",
+        "effects": "Utajení +2, Bezpečí +1, Morálka −2"
+      }
+    ],
+    "commentary": "Rozsáhlá německá operace Tetřev (od listopadu 1944) sice partyzány v horách zlikvidovat nedokázala, ale přinesla kruté represálie proti civilistům. V týchž týdnech navíc přišli o život významní velitelé domácího odboje — generál Luža, velitelé Svatoň i Soška — a gestapo zatklo Josefa Císaře.",
+    "feedback": {
+      "1": {
+        "A": "„Ukázal jsi, že český a slovenský odboj táhnou za jeden provaz. Otevřená trasa posílila důvěru mezi vojáky i dobrovolníky.“",
+        "other": "„Opatrnost je někdy nutná, ale když se z východu ozývá střelba, nesmíš nechat spojence stát samotné před německými posilami.“"
+      },
+      "2": {
+        "B": "„Přesně taková tichá pomoc zachraňuje životy — obvaz, bochník chleba a mlčení. Trasa zůstala skrytá před konfidenty.“",
+        "other": "„Šla jsi do extrému. Buď jsi otevřela bránu udavačům až k vesnicím, nebo jsi nechala raněné chlapy v lese úplně bez pomoci.“"
+      },
+      "3": {
+        "C": "„Tvrdá, ale prozíravá volba. Když padají velitelé po celém kraji, někdo musí myslet na to, kdo vůbec vyvede lidi do povstání na jaře 1945.“",
+        "other": "„Vyčerpal jsi lidi na přeshraničním tažení. Až nastane rozhodující jaro v protektorátu, můžou ti právě tihle chlapi a náboje chybět.“"
+      },
+      "4": {
+        "A": "„Přechody běží a partyzánský oddíl přežil zimu. V očích východního centra jsi dokázal, že umíš podpořit skutečný ozbrojený boj.“",
+        "other": "„Zůstáváš příliš při zdi. Partyzáni potřebují aktivní cesty, ne jen opatrné sliby z bezpečné vzdálenosti.“"
+      },
+      "5": {
+        "B": "„Našel jsi míru, která se nepíše v učebnicích, ale zachraňuje kůži. Partyzáni dostali najíst, jenže nikdo cizí se nedozvěděl jména místních.“",
+        "other": "„V lese se chyby neodpouštějí. Při operaci Tetřev odnesly neuvážený pohyb v horách právě chalupy na samotách — nebo tě bude hryzat svědomí, že jsi jim v mrazu nepomohl.“"
+      }
+    }
+  },
+  {
+    "number": 6,
+    "title": "Pražské povstání a poválečný účet (duben–květen 1945 · 6 min)",
+    "publicSituation": "Je začátek května 1945. Spojenecké shozy zbraní v dubnu nebyly sladěné a stačily vyzbrojit jen asi 1 600 mužů. V ulicích Prahy přesto rostou barikády. Večer 8. května se německé jednotky začínají stahovat a ráno 9. května přijíždějí první sovětské oddíly.\r\nPřed vaší buňkou leží v posledních hodinách války nejtěžší poklad i největší hrozba zároveň: kompletní archiv vaší sítě — šifrovací klíče, staré depeše a úplný jmenný seznam všech členů a pomocníků. Komu ho dáte?",
+    "secretInstructions": {
+      "1": "Ten, kdo teď převezme šifry a jména, bude rozhodovat o poválečné armádě. Odevzdej je vojenskému velitelství Bartoš a nekomunistické části České národní rady (ČNR).",
+      "2": "Máš zlý pocit z jakéhokoliv seznamu jmen. Ať vyhraje kdokoli, papíry s podpisy můžou jednou skončit v rukou tajné policie.",
+      "3": "Chceš férové uznání pro lidi, kteří riskovali život, a pevný návrat demokratického práva — tedy svěřit archiv nekomunistickému vedení odboje.",
+      "4": "Vládu v osvobozených okresech přebírají nové národní výbory. Odevzdání archivu národnímu výboru s převahou KSČ rychle zajistí pořádek a kontrolu.",
+      "5": "V horách i na vesnici se obyčejní lidé nikdy nechtěli zapisovat na seznamy. Po válce stejně nikdy nevíš, kdo se na tvá jména bude jednou ptát."
+    },
+    "choices": [
+      {
+        "id": "A",
+        "text": "Odevzdat archiv a šifry vojenskému velitelství Bartoš a nekomunistické části ČNR (orgánu řídícího povstání).",
+        "effects": "Spojení +1, Morálka +1, Bezpečí −1"
+      },
+      {
+        "id": "B",
+        "text": "Předat všechny materiály místnímu národnímu výboru pod převahou KSČ, aby rychle zajistil pořádek.",
+        "effects": "Spojení +1, Bezpečí −2, Morálka −1"
+      },
+      {
+        "id": "C",
+        "text": "Archiv nenávratně spálit a jména spolupracovníků vymazat — i když pak zásluhy řady lidí nemusí být nikdy oficiálně uznány.",
+        "effects": "Utajení +2, Bezpečí +2, Spojení −2"
+      }
+    ],
+    "commentary": "V reálné historii sice není doložen konkrétní rozkaz ke spálení archivu z května 1945 — jenže dilema nebylo ani trochu přehnané. Už v roce 1949 začala komunistická tajná policie (StB) systematicky shromažďovat svazky na někdejší vůdce Rady tří a využívat je k politickým procesům.",
+    "feedback": {
+      "1": {
+        "A": "„Doklady jsou u velitelství, kterému důvěřuješ. Zachoval jsi vojenskou čest až do poslední hodiny války.“",
+        "other": "„Archiv unikl z tvého dosahu. V následujících letech možná teprve naplno poznáš, jak moc se může takový papír otočit proti svým autorům.“"
+      },
+      "2": {
+        "C": "„Plameny v kamnech pohltily jména i šifry. Nikdo sice nedostane diplom za zásluhy z papírů, ale ani nikomu nehrozí, že ho podle nich jednou přijdou v noci zatknout.“",
+        "other": "„Nechala jsi jména napsaná na papíře. Historie dvacátého století už několikrát ukázala, že archivy často přežijí své vlastní majitele.“"
+      },
+      "3": {
+        "A": "„Věříš v zákon a poctivé vyrovnání s minulostí. Seznam má sloužit k uznání statečných lidí v nové republice.“",
+        "other": "„Ocitl jsi se v nejistotě. Buď jsi předal kontrolu nad jmény jiné politické síle, nebo jsi spálil důkazy, na které lidé tolik čekali.“"
+      },
+      "4": {
+        "B": "„Nové úřady převzaly kontrolu bez zmatku a tvoje věrnost východní linii se naplnila. Věříš, že právě tak se buduje nový spravedlivý stát.“",
+        "other": "„Právě ve chvíli vítězství jsi zaváhal. Nová moc si bude pamatovat, komu jsi ve skutečnosti svěřil důvěru v květnu 1945.“"
+      },
+      "5": {
+        "C": "„Popel nic nevyzradí. Tvoji sousedé nechtěli medaile — chtěli přežít válku a mít po ní konečně klid.“",
+        "other": "„Jména prostých lidí z vesnice zůstala v archivu, na který už nedosáhneš. Teď zbývá jen doufat, že skončí v dobrých rukou.“"
+      }
+    }
+  }
+]

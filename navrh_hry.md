@@ -1,3 +1,5 @@
+> Historický návrh hry, nikoli aktuální zdroj obsahu. Aktuální texty upravujte v souborech `data/` a vygenerujte je příkazem `npm run content:build`. Popis štítků hlasování, skórování vlastních hlasů a závěrečných časovaných fází níže už neodpovídá implementaci.
+
 1. Základní parametry a herní mechanismy
 •	Cíl hodiny: Ukázat žákům na konkrétních dilematech, že domácí odboj nebyl jednolitý blok. Zažijí napětí mezi utajením a akcí, mezi ochranou civilistů a rozkazy centra i historický oblouk východní linie: od vyčkávání a nedůvěry vůči Londýnu po paktu Ribbentrop–Molotov (1939–jaro 1941), přes plnou mobilizaci proti nacistům po 22. červnu 1941, až po obnovené mocenské štěpení o poválečnou republiku od prosince 1943.   
 •	Formát: Webová/mobilní aplikace chráněná kódem místnosti; žáci hrají v buňkách po 4–5 hráčích.

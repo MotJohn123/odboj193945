@@ -1,14 +1,17 @@
 export interface Role {
   id: number;
   title: string;
-  first: { label: string; card: string; fateAfterRound3: string };
-  second: { label: string; card: string };
+  first: { label: string; publicInfo: string; secretInfo: string; fateAfterRound3: string };
+  second: { label: string; publicInfo: string; secretInfo: string };
   epilog: string;
 }
 
 export interface Choice {
   id: "A" | "B" | "C";
   text: string;
+}
+
+export interface ChoiceWithEffects extends Choice {
   effects: string;
 }
 
@@ -17,7 +20,7 @@ export interface Round {
   title: string;
   publicSituation: string;
   secretInstructions: Record<number, string>;
-  choices: Choice[];
+  choices: ChoiceWithEffects[];
   commentary: string;
   feedback: Record<number, Record<string, string>>;
 }

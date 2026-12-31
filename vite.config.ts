@@ -13,6 +13,8 @@ export default defineConfig({
         "navrh_hry.md",
         "supabase/functions/_shared/content.json",
         "**/supabase/functions/_shared/content.json",
+        "data/**",
+        "**/data/**",
         "supabase/**",
         "**/supabase/**",
         "scripts/**",
