@@ -1,9 +1,10 @@
 export interface Role {
   id: number;
   title: string;
-  first: { label: string; publicInfo: string; secretInfo: string; fateAfterRound3: string };
-  second: { label: string; publicInfo: string; secretInfo: string };
+  first: { label: string; publicInfo: string; secretInfo: string; fateAfterRound3: string; image: string };
+  second: { label: string; publicInfo: string; secretInfo: string; image: string };
   epilog: string;
+  epilogueLinks: Array<{ label: string; url: string }>;
 }
 
 export interface Choice {
@@ -18,6 +19,7 @@ export interface ChoiceWithEffects extends Choice {
 export interface Round {
   number: number;
   title: string;
+  image: string;
   publicSituation: string;
   secretInstructions: Record<number, string>;
   choices: ChoiceWithEffects[];

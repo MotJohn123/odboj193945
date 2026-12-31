@@ -8,16 +8,19 @@
         "label": "pplk. Josef Mašín st. (1896–1942)",
         "publicInfo": "Bývalý ruský legionář a velitel dělostřelců, který odmítl kapitulaci v březnu 1939. V rámci Obrany národa a trojice zvané Tři králové shání zbraně, vyrábí sabotážní nálože a drží vlastní vysílačku Sparta II.",
         "secretInfo": "Dáváš přednost tvrdé akci před vyčkáváním.",
-        "fateAfterRound3": "Zatčen 13. května 1941 v pražských Nuslích, když střelbou kryl ústup druhů; popraven 30. června 1942 na Kobyliské střelnici."
+        "fateAfterRound3": "Zatčen 13. května 1941 v pražských Nuslích, když střelbou kryl ústup druhů; popraven 30. června 1942 na Kobyliské střelnici.",
+        "image": "/images/roles/role-1.png"
       },
       "second": {
         "label": "kpt. gšt. Josef Robotka (1906–1952)",
         "publicInfo": "Důstojník generálního štábu a organizační opora Rady tří, který na podzim 1944 přebírá po těžkých ztrátách vojenské vedení sítě.",
-        "secretInfo": "Spojuješ konspiraci s přípravou povstání a nedůvěřuješ sovětskému zřízení."
+        "secretInfo": "Spojuješ konspiraci s přípravou povstání a nedůvěřuješ sovětskému zřízení.",
+        "image": "/images/roles/role-1-second.png"
       },
       "sourceNote": "",
       "epilog": "Josef Mašín byl po válce a v roce 2005 in memoriam povýšen do generálských hodností. Josefa Robotku komunistický režim v roce 1949 propustil z armády a zatkl; ve vykonstruovaném procesu za velezradu a vyzvědačství byl odsouzen k smrti a 12. listopadu 1952 popraven na Pankráci (rehabilitován 1991, Řád Bílého lva 1997).",
-      "epilogueGeneral": false
+      "epilogueGeneral": false,
+      "epilogueLinks": []
     },
     {
       "id": 2,
@@ -26,16 +29,19 @@
         "label": "Irena „Inka“ Bernášková, krycí jméno Američanka (1904–1942)",
         "publicInfo": "Dcera grafika Vojtěcha Preissiga. Po zatčení zakladatelů časopisu V boj vede civilní spořilovskou větev a převádí ohrožené lidi na Slovensko.",
         "secretInfo": "Odmítáš plně se podřídit vojenskému velení — věříš, že oddělené redakce lépe přežijí zátah gestapa.",
-        "fateAfterRound3": "Zatčena 21. září 1940 s falešnými doklady, 5. března 1942 jako první Češka odsouzena berlínským lidovým soudem k smrti a 26. srpna 1942 popravena gilotinou v Plötzensee."
+        "fateAfterRound3": "Zatčena 21. září 1940 s falešnými doklady, 5. března 1942 jako první Češka odsouzena berlínským lidovým soudem k smrti a 26. srpna 1942 popravena gilotinou v Plötzensee.",
+        "image": "/images/roles/role-2.png"
       },
       "second": {
         "label": "Civilní tisková a zpravodajská spojka (archetyp inspirovaný ženami v síti R3 a Zpravodajské brigády)",
         "publicInfo": "Navazuješ na civilní tradici ilegálního tisku a předáváš zprávy, potravinové lístky i seznamy lidí pro budoucí národní výbory.",
-        "secretInfo": "Hlídáš hlavně to, aby civilní pomoc nesloužila mocenskému boji po válce."
+        "secretInfo": "Hlídáš hlavně to, aby civilní pomoc nesloužila mocenskému boji po válce.",
+        "image": "/images/roles/role-2-second.png"
       },
       "sourceNote": "",
       "epilog": "Manžel Inky Bernáškové zemřel v Buchenwaldu a otec Vojtěch Preissig v Dachau; v roce 1998 udělil prezident Václav Havel Ireně Bernáškové medaili Za hrdinství in memoriam. U civilních spojek po válce rozhodovalo, ke kterému proudu národní fronty a archivů se jejich buňka přiklonila.",
-      "epilogueGeneral": true
+      "epilogueGeneral": true,
+      "epilogueLinks": []
     },
     {
       "id": 3,
@@ -44,16 +50,19 @@
         "label": "JUDr. Josef Grňa, krycí jméno Jan Gabriel (1897–1967)",
         "publicInfo": "Právník a profesor brněnské techniky z moravského vedení Petičního výboru Věrni zůstaneme (PVVZ), od října 1941 v trvalé ilegalitě pod falešnou občanskou legitimací. V roce 1944 spoluzakládáš Radu tří.",
         "secretInfo": "Snažíš se propojit vojenský odboj, civilisty i zahraniční spojence bez ztráty kontroly nad vlastním regionem.",
-        "fateAfterRound3": ""
+        "fateAfterRound3": "",
+        "image": "/images/roles/role-3.png"
       },
       "second": {
         "label": "",
         "publicInfo": "",
-        "secretInfo": ""
+        "secretInfo": "",
+        "image": ""
       },
       "sourceNote": "",
       "epilog": "Přežil celou okupaci a byl vyznamenán mimo jiné Československým válečným křížem 1939 a Řádem SNP I. třídy. Přesto ho v lednu 1950 zatkla StB: roku 1951 byl nejprve odsouzen na rok a Nejvyšším soudem následně na 2,5 roku vězení za to, že úřadům nenahlásil údajnou protistátní činnost ostatních (včetně někdejšího partyzánského druha Cyrila Musila, který uprchl do zahraničí); rodina byla násilně vystěhována. Propuštěn ze zdravotních důvodů v červenci 1952, rehabilitován v roce 1965, roku 1991 oceněn Řádem T. G. Masaryka II. třídy in memoriam.",
-      "epilogueGeneral": false
+      "epilogueGeneral": false,
+      "epilogueLinks": []
     },
     {
       "id": 4,
@@ -62,16 +71,19 @@
         "label": "mjr. RNDr. Josef Jedlička (1897–1942)",
         "publicInfo": "Legionář, meteorolog a zkušený zpravodajec blízký Třem králům i Obraně národa. Vedeš zpravodajskou skupinu Julek.",
         "secretInfo": "Zajišťuješ paralelní předávání vojenských zpráv směrem na SSSR — od června 1941 už přímo jako klíčový rezident sovětské rozvědky GRU v protektorátu se dvěma vysílačkami.",
-        "fateAfterRound3": "Zatčen gestapem 8. října 1941 (některé zdroje uvádějí 9. října), následovala vlna zatýkání v jeho síti; popraven 30. června 1942 na Kobyliské střelnici spolu s plk. Josefem Churavým."
+        "fateAfterRound3": "Zatčen gestapem 8. října 1941 (některé zdroje uvádějí 9. října), následovala vlna zatýkání v jeho síti; popraven 30. června 1942 na Kobyliské střelnici spolu s plk. Josefem Churavým.",
+        "image": "/images/roles/role-4.png"
       },
       "second": {
         "label": "kpt. gšt. Karel Veselý-Štainer, krycí jména Karel / Richard (1906–1993)",
         "publicInfo": "Odvážný, ale prchlivý levicový důstojník a člen KSČ, který na podzim 1944 přebírá funkci vojenského zmocněnce Rady tří pro Čechy.",
-        "secretInfo": "Zklamání z nedostatku zbraní ze Západu tě přibližuje domácí levici a Moskvě; prosazuješ rozhodnou akci a rychlé převzetí moci."
+        "secretInfo": "Zklamání z nedostatku zbraní ze Západu tě přibližuje domácí levici a Moskvě; prosazuješ rozhodnou akci a rychlé převzetí moci.",
+        "image": "/images/roles/role-4-second.png"
       },
       "sourceNote": "",
       "epilog": "Paradox dějin — ačkoliv po válce působil na ministerstvu vnitra jako velitel SNB v Praze a později na ministerstvu obrany a byl členem KSČ, v létě 1949 byl zatčen, degradován na vojína v záloze a až do roku 1953 nezákonně vězněn komunistickým režimem. Po propuštění pracoval jako dělník; rehabilitován v roce 1965, roku 1966 dostal Řád práce a v 70. letech byl odstaven z veřejného života.",
-      "epilogueGeneral": false
+      "epilogueGeneral": false,
+      "epilogueLinks": []
     },
     {
       "id": 5,
@@ -80,16 +92,19 @@
         "label": "Železničář a místní kolportér (archetyp)",
         "publicInfo": "Bez tebe by se ilegální V boj nedostal z Prahy do krajů ani přes hranice. Nejsi politik ani profesionální agent.",
         "secretInfo": "Chceš, aby okupanti padli, ale především hlídáš vlastní vesnici, depo a rodinu před udavači.",
-        "fateAfterRound3": ""
+        "fateAfterRound3": "",
+        "image": "/images/roles/role-5.png"
       },
       "second": {
         "label": "hajný Jan Křenovský (Čeladná, Valašsko)",
         "publicInfo": "Znáš každou stezku v beskydských lesích. Pomáháš partyzánskému oddílu Jana Žižky při přechodu ze Slovenska na Moravu a ukrýváš raněného velitele Dajana Bajanoviče Murzina.",
-        "secretInfo": "Vidíš však odboj střízlivě — víš, že chyby a neopatrnost partyzánů odnesou místní lidé."
+        "secretInfo": "Vidíš však odboj střízlivě — víš, že chyby a neopatrnost partyzánů odnesou místní lidé.",
+        "image": "/images/roles/role-5-second.png"
       },
       "sourceNote": "Odkaz na jeho střízlivé paměti uložené v Moravském zemském muzeu (kontrast proti poválečné propagandě).",
       "epilog": "Civilní pomocníci na Valašsku nesli v závěru války přímou tíhu odvetných operací a konfidentských sítí; poválečné knihy o partyzánské brigádě jejich roli často zastínily či nekriticky přikrášlily.",
-      "epilogueGeneral": true
+      "epilogueGeneral": true,
+      "epilogueLinks": []
     }
   ],
   "rounds": [
@@ -143,7 +158,8 @@
           "B": "„Balíky s časopisem odjely ranním vlakem bez jediného jména na seznamu. Tvoji chlapi v depu jsou v klidu a síť pořád dýchá.“",
           "other": "„Takhle si koleduješ o malér na stanici — buď jsi vystavil depa gestapu, nebo lidé kolem ztratili pocit, že má odpor vůbec smysl. Příště drž bezpečný prostředek.“"
         }
-      }
+      },
+      "image": "/images/rounds/round-1.png"
     },
     {
       "number": 2,
@@ -195,7 +211,8 @@
           "C": "„Žádná podezřelá návštěva u tvého domu, žádné hlášení na gestapu. Sousedé nic netuší a zítra se můžete vrátit ke své práci.“",
           "other": "„Zanechal jsi po sobě příliš mnoho stop. Kdyby se gestapo začalo ptát na trati, odnesou to lidi, kteří o žádné špionáži ani nevěděli.“"
         }
-      }
+      },
+      "image": "/images/rounds/round-2.png"
     },
     {
       "number": 3,
@@ -247,7 +264,8 @@
           "C": "„Máš v hlavě křik z Ležáků a víš, že tohle rozhodnutí nikdo z kanceláří za tebe neudělá. Tvoje ulice dnes v noci zůstala v klidu.“",
           "other": "„Tvoje statečnost je obdivuhodná, ale podívej se z okna na sousední domy. Kdyby gestapo zítra dorazilo, nebude se ptát, kdo o vysílačce věděl.“"
         }
-      }
+      },
+      "image": "/images/rounds/round-3.png"
     },
     {
       "number": 4,
@@ -299,7 +317,8 @@
           "C": "„V hospodách i na samotách mají lidi dost velkých proslovů. Rozdělit zprávy znamená nenadělat si zbytečné nepřátele mezi sousedy z obou stran.“",
           "other": "„Zapletl jsi vlastní vesnici do sporu mezi dvěma tábory. Až válka skončí, ti druzí si to můžou dlouho pamatovat.“"
         }
-      }
+      },
+      "image": "/images/rounds/round-4.png"
     },
     {
       "number": 5,
@@ -351,7 +370,8 @@
           "B": "„Našel jsi míru, která se nepíše v učebnicích, ale zachraňuje kůži. Partyzáni dostali najíst, jenže nikdo cizí se nedozvěděl jména místních.“",
           "other": "„V lese se chyby neodpouštějí. Při operaci Tetřev odnesly neuvážený pohyb v horách právě chalupy na samotách — nebo tě bude hryzat svědomí, že jsi jim v mrazu nepomohl.“"
         }
-      }
+      },
+      "image": "/images/rounds/round-5.png"
     },
     {
       "number": 6,
@@ -403,7 +423,8 @@
           "C": "„Popel nic nevyzradí. Tvoji sousedé nechtěli medaile — chtěli přežít válku a mít po ní konečně klid.“",
           "other": "„Jména prostých lidí z vesnice zůstala v archivu, na který už nedosáhneš. Teď zbývá jen doufat, že skončí v dobrých rukou.“"
         }
-      }
+      },
+      "image": "/images/rounds/round-6.png"
     }
   ],
   "targets": [

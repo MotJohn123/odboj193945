@@ -137,21 +137,23 @@ blockquote span { color: var(--muted); font-size: 11px; display: block; margin-b
 .timer-alert { color: #a8261d; }
 .timer-progress { height: 5px; background: linear-gradient(90deg, #6ea17d, #dcebdc); border-radius: 5px; margin: -4px 0 14px; }
 .timer-progress.is-red { background: linear-gradient(90deg, #be3b30, #eea59e); }
-.artifact-placeholder { min-height: 105px; border: 1px dashed #9aa79d; border-radius: 14px; margin: 14px 0; background: repeating-linear-gradient(135deg, #f1f2ed, #f1f2ed 12px, #f7f7f3 12px, #f7f7f3 24px); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #58665d; gap: 4px; text-align: center; }
-.artifact-placeholder strong { font-size: 13px; }
-.artifact-placeholder span:last-child { font-size: 11px; }
-.placeholder-icon { font-size: 18px; }
+.artifact-placeholder { overflow: hidden; border: 1px solid #d5ddd4; border-radius: 14px; margin: 14px 0; background: #e9eee8; }
+.round-photo { display: block; width: 100%; max-height: 340px; aspect-ratio: 16 / 9; object-fit: cover; }
 .story-text { white-space: pre-line; font-size: 16px; line-height: 1.75; color: #27382d; }
 .private-box { border: 2px solid #b44134; background: #fff3f0; border-radius: 16px; padding: 18px; margin: 16px 0; color: #4b211c; }
 .private-label { display: flex; align-items: center; gap: 8px; color: #9c3026; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 13px; }
 .lock-icon { font-size: 16px; }
 .private-box > p { margin: 10px 0 0; line-height: 1.6; }
 .role-card { background: #f5f6ef; border: 1px solid #dce3d8; border-radius: 14px; padding: 18px; }
+.role-photo, .epilogue-role-photo, .transition-role-photo { display: block; width: 100%; max-height: 340px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 14px; }
+.epilogue-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.epilogue-links .button { display: inline-flex; align-items: center; text-decoration: none; }
 .role-card-top { display: flex; align-items: flex-start; gap: 12px; }
 .role-card h2 { font-size: 20px; margin: 4px 0 0; }
 .role-card p { margin: 12px 0 0; line-height: 1.6; }
 .role-badge { flex: 0 0 auto; border-radius: 8px; background: var(--green-dark); color: white; font: 700 12px "Manrope", sans-serif; padding: 8px; }
 .role-card.compact { background: transparent; border: 0; padding: 0; }
+.role-card.compact .role-photo { display: none; }
 .role-card.compact p { display: none; }
 .role-card.compact h2 { font-size: 17px; }
 .choice-list { display: grid; gap: 10px; margin: 14px 0; }

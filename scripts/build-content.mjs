@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,33 @@ const [roleData, rounds, epilogueData, generalRules] = await Promise.all([
 if (roleData.roles.length !== 5 || rounds.length !== 6) {
   throw new Error("Obsah musí mít pět rolí a šest kol.");
 }
+const imagePathPattern = /^\/images\/(?:roles|rounds)\/[a-z0-9._-]+\.png$/i;
+for (const imagePath of [
+  ...roleData.roles.flatMap((role) => [
+    role.first.image,
+    ...(role.second.label ? [role.second.image] : []),
+  ]),
+  ...rounds.map((round) => round.image),
+]) {
+  if (typeof imagePath !== "string" || !imagePathPattern.test(imagePath) || imagePath.includes("..")) {
+    throw new Error(`Neplatná cesta k fotografii: ${imagePath}`);
+  }
+  await access(resolve(root, "public", imagePath.slice(1)));
+}
+for (const role of epilogueData.roles) {
+  if (!Array.isArray(role.links)) throw new Error(`Chybí odkazy epilogu role ${role.id}.`);
+  for (const link of role.links) {
+    let url;
+    try {
+      url = new URL(link.url);
+    } catch {
+      throw new Error(`Neplatná adresa odkazu v epilogu role ${role.id}: ${link.url}`);
+    }
+    if (!link.label?.trim() || !["http:", "https:"].includes(url.protocol)) {
+      throw new Error(`Odkaz epilogu role ${role.id} musí mít popisek a adresu http nebo https.`);
+    }
+  }
+}
 if (rounds.some((round) => round.choices.length !== 3
   || Object.keys(round.secretInstructions).length !== 5
   || Object.keys(round.feedback).length !== 5)) {
@@ -23,7 +50,15 @@ if (rounds.some((round) => round.choices.length !== 3
 const roles = roleData.roles.map((role) => {
   const ending = epilogueData.roles.find((entry) => entry.id === role.id);
   if (!ending) throw new Error(`Chybí epilog role ${role.id}.`);
-  return { ...role, epilog: ending.text, epilogueGeneral: ending.general };
+  if (role.second.label && role.second.image === role.first.image) {
+    throw new Error(`Role ${role.id} mění generaci, ale používá stejnou fotografii.`);
+  }
+  return {
+    ...role,
+    epilog: ending.text,
+    epilogueGeneral: ending.general,
+    epilogueLinks: ending.links,
+  };
 });
 
 const privateContent = {
@@ -47,9 +82,10 @@ await mkdir(dirname(privatePath), { recursive: true });
 await mkdir(dirname(publicPath), { recursive: true });
 await writeFile(privatePath, `${JSON.stringify(privateContent, null, 2)}\n`, "utf8");
 await writeFile(publicPath, `${JSON.stringify({
-  rounds: rounds.map(({ number, title, publicSituation, choices, commentary }) => ({
+  rounds: rounds.map(({ number, title, image, publicSituation, choices, commentary }) => ({
     number,
     title,
+    image,
     publicSituation,
     choices: choices.map((choice) => ({ id: choice.id, text: choiceWording(choice) })),
     commentary,

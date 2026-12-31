@@ -17,7 +17,12 @@ const expectedContent = {
   source: "data/",
   roles: roleData.roles.map((role) => {
     const ending = epilogueData.roles.find((entry) => entry.id === role.id);
-    return { ...role, epilog: ending.text, epilogueGeneral: ending.general };
+    return {
+      ...role,
+      epilog: ending.text,
+      epilogueGeneral: ending.general,
+      epilogueLinks: ending.links,
+    };
   }),
   rounds,
   targets: roleData.targets,
@@ -25,9 +30,10 @@ const expectedContent = {
   generalRules,
 };
 const expectedPublicContent = {
-  rounds: rounds.map(({ number, title, publicSituation, choices, commentary }) => ({
+  rounds: rounds.map(({ number, title, image, publicSituation, choices, commentary }) => ({
     number,
     title,
+    image,
     publicSituation,
     choices: choices.map((choice) => {
       const effectSuffix = ` (${choice.effects})`;
@@ -63,8 +69,8 @@ const effectsMatch = content.rounds.every((round) => round.choices.every((choice
 const contentMatchesSources = JSON.stringify(content) === JSON.stringify(expectedContent);
 const publicMatchesSources = JSON.stringify(publicContent) === JSON.stringify(expectedPublicContent);
 const roleCardsComplete = content.roles.every((role) =>
-  role.first.publicInfo && role.first.secretInfo && role.second
-  && (role.second.publicInfo === "" || role.second.secretInfo));
+  role.first.publicInfo && role.first.secretInfo && role.first.image && role.second
+  && (role.second.publicInfo === "" || (role.second.secretInfo && role.second.image)));
 
 if (!contentMatchesSources || !publicMatchesSources || publicHasEffects || effectTextLeaked || !roleCardsComplete
   || targetRows.join("|") !== expectedTargets.join("|") || !effectsMatch) {

@@ -49,7 +49,8 @@
         "B": "„Balíky s časopisem odjely ranním vlakem bez jediného jména na seznamu. Tvoji chlapi v depu jsou v klidu a síť pořád dýchá.“",
         "other": "„Takhle si koleduješ o malér na stanici — buď jsi vystavil depa gestapu, nebo lidé kolem ztratili pocit, že má odpor vůbec smysl. Příště drž bezpečný prostředek.“"
       }
-    }
+    },
+    "image": "/images/rounds/round-1.png"
   },
   {
     "number": 2,
@@ -101,7 +102,8 @@
         "C": "„Žádná podezřelá návštěva u tvého domu, žádné hlášení na gestapu. Sousedé nic netuší a zítra se můžete vrátit ke své práci.“",
         "other": "„Zanechal jsi po sobě příliš mnoho stop. Kdyby se gestapo začalo ptát na trati, odnesou to lidi, kteří o žádné špionáži ani nevěděli.“"
       }
-    }
+    },
+    "image": "/images/rounds/round-2.png"
   },
   {
     "number": 3,
@@ -153,7 +155,8 @@
         "C": "„Máš v hlavě křik z Ležáků a víš, že tohle rozhodnutí nikdo z kanceláří za tebe neudělá. Tvoje ulice dnes v noci zůstala v klidu.“",
         "other": "„Tvoje statečnost je obdivuhodná, ale podívej se z okna na sousední domy. Kdyby gestapo zítra dorazilo, nebude se ptát, kdo o vysílačce věděl.“"
       }
-    }
+    },
+    "image": "/images/rounds/round-3.png"
   },
   {
     "number": 4,
@@ -205,7 +208,8 @@
         "C": "„V hospodách i na samotách mají lidi dost velkých proslovů. Rozdělit zprávy znamená nenadělat si zbytečné nepřátele mezi sousedy z obou stran.“",
         "other": "„Zapletl jsi vlastní vesnici do sporu mezi dvěma tábory. Až válka skončí, ti druzí si to můžou dlouho pamatovat.“"
       }
-    }
+    },
+    "image": "/images/rounds/round-4.png"
   },
   {
     "number": 5,
@@ -257,7 +261,8 @@
         "B": "„Našel jsi míru, která se nepíše v učebnicích, ale zachraňuje kůži. Partyzáni dostali najíst, jenže nikdo cizí se nedozvěděl jména místních.“",
         "other": "„V lese se chyby neodpouštějí. Při operaci Tetřev odnesly neuvážený pohyb v horách právě chalupy na samotách — nebo tě bude hryzat svědomí, že jsi jim v mrazu nepomohl.“"
       }
-    }
+    },
+    "image": "/images/rounds/round-5.png"
   },
   {
     "number": 6,
@@ -309,6 +314,7 @@
         "C": "„Popel nic nevyzradí. Tvoji sousedé nechtěli medaile — chtěli přežít válku a mít po ní konečně klid.“",
         "other": "„Jména prostých lidí z vesnice zůstala v archivu, na který už nedosáhneš. Teď zbývá jen doufat, že skončí v dobrých rukou.“"
       }
-    }
+    },
+    "image": "/images/rounds/round-6.png"
   }
 ]

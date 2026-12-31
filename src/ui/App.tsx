@@ -28,6 +28,7 @@ import type { Round } from "../types";
 interface PublicRound {
   number: number;
   title: string;
+  image: string;
   publicSituation: string;
   choices: Array<Pick<Round["choices"][number], "id" | "text">>;
   commentary: string;
@@ -37,6 +38,7 @@ interface PlayerPrivate {
   role: {
     id: number;
     title: string;
+    image: string;
     label: string;
     card: string;
     secretInfo: string;
@@ -51,10 +53,17 @@ interface PlayerPrivate {
     fate: string;
     nextLabel: string;
     nextCard: string;
+    nextImage: string;
     nextSecretInfo: string;
     sharedText: string;
   } | null;
-  epilogue: { text: string; general: boolean; label: string; endingText: string } | null;
+  epilogue: {
+    text: string;
+    general: boolean;
+    links: Array<{ label: string; url: string }>;
+    label: string;
+    endingText: string;
+  } | null;
 }
 
 interface RoomCredentials {
@@ -944,10 +953,8 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
       {game.room.testMode && <div className="notice notice-warn">ZKUŠEBNÍ REŽIM</div>}
       {discussionAlert && <div className="timer-progress is-red" aria-label="Zbývá méně než 30 sekund" />}
       {!discussionAlert && game.room.phase === "discussion" && <div className="timer-progress" />}
-      <section className="artifact-placeholder" aria-label="Místo pro dobový obraz nebo artefakt">
-        <span className="placeholder-icon" aria-hidden="true">▧</span>
-        <strong>Místo pro dobový obraz nebo artefakt</strong>
-        <span>Doplní učitel</span>
+      <section className="artifact-placeholder" aria-label={`Fotografie kola ${round.number}`}>
+        <img className="round-photo" src={round.image} alt={`Fotografie ke kolu ${round.number}: ${round.title}`} />
       </section>
       <section className="panel">
         <div className="eyebrow">{round.title}</div>
@@ -1018,6 +1025,7 @@ function PlayerScreen({ game, privateData, rounds, now, serverTimeOffset, busy, 
             <section className="panel transition-panel">
               <div className="eyebrow">Přechod na 2. generaci</div>
               {privateData.generationTransition.fate && <p><strong>Osud první generace:</strong> {privateData.generationTransition.fate}</p>}
+              <img className="transition-role-photo" src={privateData.generationTransition.nextImage} alt={`Fotografie: ${privateData.generationTransition.nextLabel}`} />
               <h3>{privateData.generationTransition.nextLabel}</h3>
               <p>{privateData.generationTransition.nextCard}</p>
               {privateData.generationTransition.nextSecretInfo && <p><strong>Tajná informace nové role:</strong> {privateData.generationTransition.nextSecretInfo}</p>}
@@ -1034,6 +1042,7 @@ function RoleCard({ data, compact = false }: { data: PlayerPrivate | null; compa
   if (!data) return <div className="role-card"><span>Role bude přidělena učitelem.</span></div>;
   return (
     <div className={`role-card${compact ? " compact" : ""}`}>
+      {!compact && <img className="role-photo" src={data.role.image} alt={`Fotografie: ${data.role.label}`} />}
       <div className="role-card-top"><span className="role-badge">Role {data.role.id}</span><div><div className="eyebrow">{data.role.title}</div><h2>{data.role.label}</h2></div></div>
       <p><strong>Přečti buňce:</strong> {data.role.card}</p>
       {data.role.sourceNote && <p className="source-note">Pramen / obrázek: {data.role.sourceNote}</p>}
@@ -1113,6 +1122,7 @@ function FinalScreen({ game, privateData, copied, onCopy, onExit }: {
   onCopy: () => void;
   onExit: () => void;
 }) {
+  const epilogueLinks = privateData?.epilogue?.links ?? [];
   return (
     <div className="final-page">
       <div className="player-head">
@@ -1126,10 +1136,20 @@ function FinalScreen({ game, privateData, copied, onCopy, onExit }: {
       <section className="panel account-of-history">
         <div className="eyebrow">Skutečné osudy postav</div><h2>Účet dějin</h2>
         {privateData?.epilogue?.general && <div className="notice notice-warn">Obecný epilog podle zdroje; nejde o individuální životopis archetypální postavy.</div>}
+        {privateData?.role?.image && <img className="epilogue-role-photo" src={privateData.role.image} alt={`Fotografie: ${privateData.role.label}`} />}
         {privateData?.role?.firstLabel && <h3>{privateData.role.firstLabel}</h3>}
         {privateData?.role?.secondLabel && <h3>{privateData.role.secondLabel}</h3>}
         {privateData?.epilogue?.text && <p>{privateData.epilogue.text}</p>}
         {!privateData?.epilogue?.text && <p>Text osudu pro tuto roli není v návrhu uveden.</p>}
+        {epilogueLinks.length > 0 && (
+          <div className="epilogue-links" aria-label="Další zdroje">
+            {epilogueLinks.map((link) => (
+              <a className="button secondary" href={link.url} key={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
       </section>
       {game.room.oralQuestion && <section className="panel oral-question"><div className="eyebrow">Otázka učitele pro buňku</div><h2>{game.room.oralQuestion}</h2></section>}
       <section className="panel metric-summary"><div className="eyebrow">Stav buňky na konci hry</div><MetricBars metrics={game.cell?.metrics as Metrics ?? { Utajení: 5, Spojení: 5, Morálka: 5, Bezpečí: 5 }} /></section>

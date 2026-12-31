@@ -90,16 +90,18 @@ npx supabase functions deploy private-content --project-ref VAS_PROJECT_REF
 
 Upravitelné texty jsou v samostatných JSON souborech ve složce `data/`:
 
-- `rounds.json` — situace, volby, tajné pokyny, komentáře a soukromá zpětná vazba pro každé kolo.
-- `roles.json` — informace ke čtení buňce, tajné informace role a cíle osobních linií.
-- `epilogues.json` — osudy rolí a závěrečné texty.
+- `rounds.json` — situace, volby, tajné pokyny, komentáře, soukromá zpětná vazba a cesta k fotografii každého kola.
+- `roles.json` — informace ke čtení buňce, tajné informace role, cíle osobních linií a cesta k fotografii role.
+- `epilogues.json` — osudy rolí, závěrečné texty a tlačítka na další webové zdroje.
 - `game-text.json` — společný text přechodu mezi generacemi.
 
-Po úpravě spusťte `npm run content:build`; aplikace vygeneruje veřejný herní obsah a soukromý obsah pro server. Veřejný soubor záměrně neobsahuje tajné pokyny, osobní cíle ani změny ukazatelů. Strukturu zachovejte jako platný JSON. Soubor `navrh_hry.md` zůstává historickým návrhem; pro změnu textů ve hře upravujte soubory v `data/`.
+Každý epilog role má pole `links` se seznamem objektů `{"label":"Popisek tlačítka","url":"https://..."}`. Bez odkazů ponechte prázdné pole `[]`; tlačítka se ukážou až na závěrečné obrazovce.
+
+Fotografie nahrajte jako PNG a nahraďte placeholdery pod stejnou cestou a názvem: `public/images/rounds/round-1.png` až `round-6.png`, `public/images/roles/role-1.png` až `role-5.png` pro první generaci a `role-1-second.png`, `role-2-second.png`, `role-4-second.png`, `role-5-second.png` pro pokračovatele. Cesty jsou u každé generace v `roles.json`; role 3 se nemění. Názvy souborů neměňte. Po úpravě textů spusťte `npm run content:build`; aplikace vygeneruje veřejný herní obsah a soukromý obsah pro server. Veřejný soubor záměrně neobsahuje tajné pokyny, osobní cíle ani změny ukazatelů. Strukturu zachovejte jako platný JSON. Soubor `navrh_hry.md` zůstává historickým návrhem; pro změnu textů ve hře upravujte soubory v `data/`.
 
 Na začátku každého kola získá buňka společné body za aktuální ukazatele: 6–8 přidá 1 bod, 9–10 přidá 2, hodnoty 1–3 odečtou 1 a nula odečte 2. Osobní bod role se přidá pouze tehdy, když její cílová volba zvítězí hlasováním buňky; při remíze nezíská bod nikdo. Po šestém kole se bez časovaného epilogu zobrazí závěrečný souhrn, společné body i osobní skóre role.
 
-Návrh neuvádí individuální životopis druhogenerační civilní spojky ani prvogeneračního železničáře-archetypu. Jejich závěrečné texty se proto zobrazují jako obecné epilogy s označením, že nejde o individuální životopis. Aplikace nepřidává dobové obrázky ani artefakty; každé kolo má prázdné označené místo, které může učitel doplnit.
+Návrh neuvádí individuální životopis druhogenerační civilní spojky ani prvogeneračního železničáře-archetypu. Jejich závěrečné texty se proto zobrazují jako obecné epilogy s označením, že nejde o individuální životopis.
 
 ## Kontrola
 

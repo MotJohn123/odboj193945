@@ -16,6 +16,7 @@ import type { Round } from "./types";
 const sampleRound: Round = {
   number: 1,
   title: "Testovací kolo",
+  image: "/images/rounds/round-1.png",
   publicSituation: "",
   secretInstructions: {},
   choices: [
@@ -112,5 +113,7 @@ describe("pravidla hry", () => {
     expect(content.rounds.every((round) => round.choices.length === 3)).toBe(true);
     expect(content.rounds.every((round) => Object.keys(round.secretInstructions).length === 5)).toBe(true);
     expect(content.roles.every((role) => role.first.publicInfo && role.first.secretInfo)).toBe(true);
+    expect(content.roles.filter((role) => role.second.label)
+      .every((role) => role.first.image && role.second.image && role.first.image !== role.second.image)).toBe(true);
   });
 });

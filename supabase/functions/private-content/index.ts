@@ -50,6 +50,7 @@ Deno.serve(async (request) => {
     role: {
       id: role.id,
       title: role.title,
+      image: generation.image,
       label: generation.label,
       card: generation.publicInfo,
       secretInfo: generation.secretInfo,
@@ -67,6 +68,7 @@ Deno.serve(async (request) => {
           fate: role.first.fateAfterRound3,
           nextLabel: role.second.label || role.first.label,
           nextCard: role.second.publicInfo || role.first.publicInfo,
+          nextImage: role.second.image || role.first.image,
           nextSecretInfo: role.second.secretInfo || role.first.secretInfo,
           sharedText: content.generalRules.transitionText,
         }
@@ -75,6 +77,7 @@ Deno.serve(async (request) => {
       ? {
           text: role.epilog,
           general: role.epilogueGeneral,
+          links: role.epilogueLinks,
           label: targetEnding?.title ?? "",
           endingText: targetEnding?.text ?? "",
         }

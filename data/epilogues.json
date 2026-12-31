@@ -3,27 +3,32 @@
     {
       "id": 1,
       "text": "Josef Mašín byl po válce a v roce 2005 in memoriam povýšen do generálských hodností. Josefa Robotku komunistický režim v roce 1949 propustil z armády a zatkl; ve vykonstruovaném procesu za velezradu a vyzvědačství byl odsouzen k smrti a 12. listopadu 1952 popraven na Pankráci (rehabilitován 1991, Řád Bílého lva 1997).",
-      "general": false
+      "general": false,
+      "links": []
     },
     {
       "id": 2,
       "text": "Manžel Inky Bernáškové zemřel v Buchenwaldu a otec Vojtěch Preissig v Dachau; v roce 1998 udělil prezident Václav Havel Ireně Bernáškové medaili Za hrdinství in memoriam. U civilních spojek po válce rozhodovalo, ke kterému proudu národní fronty a archivů se jejich buňka přiklonila.",
-      "general": true
+      "general": true,
+      "links": []
     },
     {
       "id": 3,
       "text": "Přežil celou okupaci a byl vyznamenán mimo jiné Československým válečným křížem 1939 a Řádem SNP I. třídy. Přesto ho v lednu 1950 zatkla StB: roku 1951 byl nejprve odsouzen na rok a Nejvyšším soudem následně na 2,5 roku vězení za to, že úřadům nenahlásil údajnou protistátní činnost ostatních (včetně někdejšího partyzánského druha Cyrila Musila, který uprchl do zahraničí); rodina byla násilně vystěhována. Propuštěn ze zdravotních důvodů v červenci 1952, rehabilitován v roce 1965, roku 1991 oceněn Řádem T. G. Masaryka II. třídy in memoriam.",
-      "general": false
+      "general": false,
+      "links": []
     },
     {
       "id": 4,
       "text": "Paradox dějin — ačkoliv po válce působil na ministerstvu vnitra jako velitel SNB v Praze a později na ministerstvu obrany a byl členem KSČ, v létě 1949 byl zatčen, degradován na vojína v záloze a až do roku 1953 nezákonně vězněn komunistickým režimem. Po propuštění pracoval jako dělník; rehabilitován v roce 1965, roku 1966 dostal Řád práce a v 70. letech byl odstaven z veřejného života.",
-      "general": false
+      "general": false,
+      "links": []
     },
     {
       "id": 5,
       "text": "Civilní pomocníci na Valašsku nesli v závěru války přímou tíhu odvetných operací a konfidentských sítí; poválečné knihy o partyzánské brigádě jejich roli často zastínily či nekriticky přikrášlily.",
-      "general": true
+      "general": true,
+      "links": []
     }
   ],
   "endings": [
