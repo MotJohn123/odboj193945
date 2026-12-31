@@ -17,8 +17,7 @@ export default async function handler(request, response) {
     || typeof secret !== "string" || secret.length < 32
     || typeof testMode !== "boolean"
     || !phaseDurations || !validDuration(phaseDurations.intro)
-    || !validRounds(phaseDurations.round1) || !validRounds(phaseDurations.round)
-    || !validDuration(phaseDurations.epilogue) || !validDuration(phaseDurations.closing)) {
+    || !validRounds(phaseDurations.round1) || !validRounds(phaseDurations.round)) {
     return sendJson(response, 400, { error: "Neplatné údaje pro založení místnosti." });
   }
 
